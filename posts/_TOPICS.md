@@ -21,3 +21,4 @@
 - 2026-11-25, is-your-business-ready-for-ai, Five signs your business is ready for AI, and three signs it isn't (Statistics Canada, Gartner)
 - 2026-11-25, three-versions-of-every-customer, Why you have three versions of every customer
 - 2026-11-25, is-your-data-safe-with-ai, Is your data safe with AI? Questions every Canadian business should ask (Statistics Canada)
+- 2026-12-03, using-ai-only-at-the-edges, Small businesses are using AI, but only at the edges (News; CFIB: https://www.cfib-fcei.ca/en/research-economic-analysis/new-phase-of-exploration-ai-usage-and-workforce-impact-in-small-businesses)

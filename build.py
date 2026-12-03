@@ -323,6 +323,10 @@ AUTHOR = "Atam Singh"
 # Every post's "tag" must be one of these; they are the filter buttons on /blog/.
 CATEGORIES = ["Getting started", "AI agents and assistants", "Data foundations", "Cost and payoff", "Privacy and risk", "News"]
 POSTS = [
+    {"slug": "using-ai-only-at-the-edges", "tag": "News", "featured": True, "date": "2026-12-03",
+     "title": "Small businesses are using AI, but only at the edges",
+     "summary": "A new CFIB survey finds 21% of small businesses use AI, but only 1% use it across most of their operations.",
+     "description": "CFIB's November 2026 survey shows AI use is spreading but shallow. What it takes to move AI from one-off tasks into the work your business relies on."},
     {"slug": "chatbot-that-knows-your-business", "tag": "AI agents and assistants", "featured": True, "date": "2026-11-25",
      "title": "A chatbot that actually knows your business",
      "summary": "How an AI assistant can answer from your own documents and show its sources, and what has to be true for it to work.",
@@ -335,7 +339,7 @@ POSTS = [
      "title": "Why most AI projects fail, and the boring fix",
      "summary": "AI projects rarely fail because of the AI. They fail on scattered, untrusted information, and the fix is boring.",
      "description": "Most AI projects fail on the information underneath, not the AI. Here are the six steps, the boring fix, and how to tell where you are stuck."},
-    {"slug": "is-your-business-ready-for-ai", "tag": "Getting started", "featured": True, "date": "2026-11-25",
+    {"slug": "is-your-business-ready-for-ai", "tag": "Getting started", "featured": False, "date": "2026-11-25",
      "title": "Five signs your business is ready for AI, and three signs it isn’t",
      "summary": "Eight quick tests to tell whether a first AI project will pay off, or whether “not yet” is the smarter answer.",
      "description": "A practical self-check: five signs your business is ready for a first AI project, three signs it is not yet, and what to do about each."},
