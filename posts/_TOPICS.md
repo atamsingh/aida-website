@@ -1,7 +1,7 @@
 # Blog topics
 
 ## Backlog (evergreen; use the next unused one when no news is worth a post)
-- [ ] Let AI read the paperwork: invoices, forms and long documents, and where a person still needs to check (AI agents and assistants)
+- [x] Let AI read the paperwork: invoices, forms and long documents, and where a person still needs to check (AI agents and assistants)
 - [ ] Buy an AI tool or build your own? A decision guide for owners (Getting started)
 - [ ] What drives the cost of an AI project, without quoting prices (Cost and payoff)
 - [ ] How to tell if an AI answer is right: testing and human review explained simply (AI agents and assistants)
@@ -22,3 +22,4 @@
 - 2026-11-25, three-versions-of-every-customer, Why you have three versions of every customer
 - 2026-11-25, is-your-data-safe-with-ai, Is your data safe with AI? Questions every Canadian business should ask (Statistics Canada)
 - 2026-12-03, using-ai-only-at-the-edges, Small businesses are using AI, but only at the edges (News; CFIB: https://www.cfib-fcei.ca/en/research-economic-analysis/new-phase-of-exploration-ai-usage-and-workforce-impact-in-small-businesses)
+- 2026-12-07, let-ai-read-the-paperwork, Let AI read the paperwork, and decide where a person checks (backlog topic; no external sources)

@@ -323,6 +323,10 @@ AUTHOR = "Atam Singh"
 # Every post's "tag" must be one of these; they are the filter buttons on /blog/.
 CATEGORIES = ["Getting started", "AI agents and assistants", "Data foundations", "Cost and payoff", "Privacy and risk", "News"]
 POSTS = [
+    {"slug": "let-ai-read-the-paperwork", "tag": "AI agents and assistants", "featured": True, "date": "2026-12-07",
+     "title": "Let AI read the paperwork, and decide where a person checks",
+     "summary": "AI can now read invoices, forms and long documents. The value comes from deciding which details a person still checks.",
+     "description": "How AI can read invoices, forms and long documents for you, where a person still needs to check, and simple rules that catch most errors."},
     {"slug": "using-ai-only-at-the-edges", "tag": "News", "featured": True, "date": "2026-12-03",
      "title": "Small businesses are using AI, but only at the edges",
      "summary": "A new CFIB survey finds 21% of small businesses use AI, but only 1% use it across most of their operations.",
@@ -335,7 +339,7 @@ POSTS = [
      "title": "The weekly report that builds itself",
      "summary": "The hours spent copying numbers into a weekly report can be automated, and it is mostly plumbing, not AI.",
      "description": "How to automate the weekly report someone builds by hand: pull the numbers, agree the definitions, deliver on a schedule. No data team needed."},
-    {"slug": "why-ai-projects-fail", "tag": "Getting started", "featured": True, "date": "2026-11-25",
+    {"slug": "why-ai-projects-fail", "tag": "Getting started", "featured": False, "date": "2026-11-25",
      "title": "Why most AI projects fail, and the boring fix",
      "summary": "AI projects rarely fail because of the AI. They fail on scattered, untrusted information, and the fix is boring.",
      "description": "Most AI projects fail on the information underneath, not the AI. Here are the six steps, the boring fix, and how to tell where you are stuck."},
