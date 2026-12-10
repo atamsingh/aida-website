@@ -458,15 +458,20 @@ mark.todo { background: #fff0b3; color: inherit; padding: 1px 2px; border-radius
 @media (max-width: 600px) { .ba li { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .pillar, .pillar-more::after { transition: none; } }
 
-/* Footer switch between the page and its plain-text version for AI agents */
-.reader { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--deep-line); border-radius: 999px; font-size: 13px; }
-.reader-label { padding: 0 8px 0 10px; }
-.reader-opt { padding: 4px 12px; border-radius: 999px; }
-.reader-opt.is-on { background: var(--deep-ink); color: var(--deep); font-weight: 600; }
-a.reader-opt:hover { background: var(--deep-line); }
-.agent-view { padding: clamp(36px, 6vw, 72px) 0; }
-.agent-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 18px; }
-.agent-bar .eyebrow { margin: 0; }
-.agent-bar button { border: 0; cursor: pointer; font-family: var(--sans); }
-.agent-view pre { margin: 0; padding: clamp(20px, 4vw, 40px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  font: 400 14px/1.7 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Floating Human / Machine switch, and the machine view it opens */
+.reader { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 30; display: inline-flex; gap: 2px; padding: 4px;
+  border-radius: 999px; border: 1px solid var(--deep-line); background: color-mix(in srgb, var(--deep) 94%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 8px 24px rgb(0 0 0 / .22); font: 600 13px/1 var(--sans); white-space: nowrap; }
+.reader-opt { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; color: var(--deep-muted); text-decoration: none; }
+.reader-opt::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid currentColor; }
+.reader-opt.is-on { background: var(--deep-ink); color: var(--deep); }
+.reader-opt.is-on::before { background: var(--accent); border-color: var(--accent); }
+a.reader-opt:not(.is-on):hover { color: var(--deep-ink); }
+.site-footer { padding-bottom: 56px; }
+
+body.is-machine { background: var(--deep); }
+body.is-machine .site-header, body.is-machine .site-footer { display: none; }
+.agent-view { min-height: 100vh; padding: clamp(28px, 5vw, 56px) 0 110px; color: var(--deep-ink); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.agent-bar { margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px dashed var(--deep-line); color: var(--deep-muted); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+.agent-view pre { margin: 0; font: 400 14px/1.75 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media print { .reader { display: none; } }

@@ -1,13 +1,15 @@
-/* "Read as: Human / AI agent" switch in the footer.
-   Shows the page's plain-text version (index.md) in place of the page, so a
-   person can see exactly what an AI agent reads. Agents themselves never need
-   this script: they follow the link, the <link rel="alternate"> or /llms.txt. */
+/* Floating "Human / Machine" switch.
+   Machine shows the page's plain-text version (index.md) in place of the page,
+   so a person can see exactly what an AI agent reads. Agents themselves never
+   need this script: they follow the link, the <link rel="alternate"> or /llms.txt.
+   A page opened with #machine in its address starts in the machine view. */
 (function () {
   var box = document.querySelector('.reader');
   var main = document.getElementById('main');
   if (!box || !main || !window.fetch) return;
 
   var opts = box.querySelectorAll('.reader-opt');
+  var machine = box.querySelector('[data-view="machine"]');
   var view = null;
 
   function mark(mode) {
@@ -18,36 +20,48 @@
     }
   }
 
+  function setHash(on) {
+    if (!window.history || !history.replaceState) return;
+    history.replaceState(null, '', location.pathname + location.search + (on ? '#machine' : ''));
+  }
+
   function showHuman() {
     if (view) { view.parentNode.removeChild(view); view = null; }
+    document.body.classList.remove('is-machine');
     main.hidden = false;
     mark('human');
+    setHash(false);
     window.scrollTo(0, 0);
   }
 
-  function showAgent(link) {
+  function showMachine() {
     if (view) { window.scrollTo(0, 0); return; }
-    fetch(link.getAttribute('href'))
+    fetch(machine.getAttribute('href'))
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(function (text) {
+        var tokens = Math.max(1, Math.round(text.length / 4 / 100) * 100);
         view = document.createElement('section');
         view.className = 'agent-view';
-        view.innerHTML = '<div class="wrap"><div class="agent-bar"><p class="eyebrow">What an AI agent reads on this page</p>' +
-          '<button type="button" class="btn btn-small">Back to the page</button></div><pre tabindex="0"></pre></div>';
+        view.innerHTML = '<div class="wrap"><p class="agent-bar"></p><pre tabindex="0"></pre></div>';
+        view.querySelector('.agent-bar').textContent =
+          'What a machine reads on this page · about ' + tokens.toLocaleString() + ' tokens';
         view.querySelector('pre').textContent = text;
-        view.querySelector('button').addEventListener('click', showHuman);
         main.parentNode.insertBefore(view, main);
         main.hidden = true;
-        mark('agent');
+        document.body.classList.add('is-machine');
+        mark('machine');
+        setHash(true);
         window.scrollTo(0, 0);
       })
-      .catch(function () { window.location.href = link.href; });
+      .catch(function () { window.location.href = machine.href; });
   }
 
   box.addEventListener('click', function (e) {
     var link = e.target.closest ? e.target.closest('.reader-opt') : null;
     if (!link) return;
     e.preventDefault();
-    if (link.getAttribute('data-view') === 'agent') showAgent(link); else showHuman();
+    if (link.getAttribute('data-view') === 'machine') showMachine(); else showHuman();
   });
+
+  if (location.hash === '#machine') showMachine();
 })();
