@@ -17,22 +17,7 @@
   --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius: 14px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14172f;
-    --surface: #1c2040;
-    --ink: #eef0f8;
-    --muted: #a3a8c4;
-    --line: #2e3460;
-    --accent-soft: #1f6f9c;
-    --deep: #0e1124;
-    --deep-line: #2e3460;
-    --logo-navy: #2e9fd8;
-    --logo-blue: #dff0fa;
-    --logo-light: #a9d6f0;
-  }
+  color-scheme: light;  /* one look for everyone: no dark theme */
 }
 
 * { box-sizing: border-box; }
@@ -292,10 +277,6 @@ p { margin: 0; }
 .exp-fullscript { height: 23px; }
 .exp-edc { height: 30px; }
 .exp-text { font: 700 1.4rem/1 var(--sans); letter-spacing: 0.02em; color: color-mix(in srgb, var(--ink) 60%, var(--bg)); }
-@media (prefers-color-scheme: dark) {
-  .exp-logo { filter: grayscale(1) invert(1) brightness(1.5); opacity: .8; }
-  .exp-logo:hover { filter: grayscale(1) invert(1) brightness(1.5); opacity: 1; }
-}
 img.avatar { object-fit: cover; padding: 0; }
 
 /* Data-to-AI flow diagram */
@@ -392,7 +373,6 @@ h2 + .post-cards { margin-top: 40px; }
 .post-body a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .post-body blockquote { padding: 4px 0 4px 22px; border-left: 4px solid var(--accent); font: italic 400 1.2rem/1.5 var(--serif); }
 mark.todo { background: #fff0b3; color: inherit; padding: 1px 2px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-@media (prefers-color-scheme: dark) { mark.todo { background: #5c4a00; } }
 .post-author { display: flex; gap: 20px; align-items: center; margin: 28px 0 clamp(56px, 8vw, 96px); padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-size: 15px; color: var(--muted); }
 .post-author strong { color: var(--ink); }
 .post-author .avatar { width: 56px; height: 56px; font-size: 1.15rem; }
