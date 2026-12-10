@@ -63,7 +63,6 @@ def conv(label):
     """send_to value for a conversion, or empty when tracking is not set up."""
     return f"{GOOGLE_ADS_ID}/{label}" if GOOGLE_ADS_ID and label else ""
 LOGO = (ROOT / "partials/logo-mark.svg").read_text().strip()
-PIPELINE = (ROOT / "partials/pipeline.svg").read_text().strip()
 
 
 def version(name):
@@ -398,7 +397,7 @@ def home_blog():
     posts = [p for p in available_posts() if p["featured"]][:4]  # newest first
     if not posts:
         return ""
-    return f"""    <section class="section section-alt" id="blog">
+    return f"""    <section class="section" id="blog">
       <div class="wrap">
         <p class="eyebrow">From the blog</p>
         <h2>Plain answers to the questions owners ask.</h2>
@@ -535,29 +534,33 @@ EXAMPLES = [
      ["Numbers pulled from your systems automatically", "One agreed version of each figure", "Delivered on a schedule"], "weekly-report-that-builds-itself"),
     ("doc", "Paperwork", "Paperwork read for you",
      "Invoices, forms and long documents are summarized and sorted, with a person checking what matters.",
-     ["Invoices, forms and long documents summarized", "Key details pulled into your systems", "A person reviews what matters"], None),
+     ["Invoices, forms and long documents summarized", "Key details pulled into your systems", "A person reviews what matters"], "let-ai-read-the-paperwork"),
     ("check", "Clean data", "One clean customer list",
      "Duplicates and typos across your systems are found and fixed, so everyone works from the same records.",
      ["Duplicates found and merged", "Names and addresses standardized", "Checks that keep it clean"], "three-versions-of-every-customer"),
 ]
 
-ENGAGE = [
-    ("Assess", "AI &amp; data assessment", "You want to use AI, but aren’t sure where or whether your data is ready.",
-     "We review your processes, data and tools, then tell you plainly where AI will pay off and what has to be fixed first.",
-     ["A ranked list of AI opportunities", "Data gaps, risks and quick wins", "A prioritized roadmap", "Fixed scope and fee, quoted before we start"]),
-    ("Build", "Project delivery", "You have a defined use case and need it built properly.",
-     "We design, build and ship the solution end to end, working alongside your team in small increments.",
-     ["A working, tested solution", "Documentation and runbooks", "Your team trained to own it"]),
-    ("Advise", "Embedded advisor", "Your team is capable but needs senior AI and data direction.",
-     "We join part-time as your senior AI and data lead: reviewing designs, unblocking decisions and mentoring.",
-     ["Architecture and design reviews", "Technical leadership on demand", "Mentoring for your engineers"]),
+# The three services on the home page: (illustration, page, title, one line, link text).
+PILLARS = [
+    ("plan", "ai-consulting/", "Find where AI can help",
+     "Choose one worthwhile project and know what to do first.", "Explore AI planning"),
+    ("assist", "ai-agents/", "Automate everyday work",
+     "Help staff handle routine paperwork and find answers faster.", "Explore AI assistants"),
+    ("data", "data-engineering/", "Get your data in order",
+     "Bring scattered records together for reporting you can trust.", "Explore data services"),
 ]
 
-WHY = [
-    ("AI with a data backbone", "Most AI consultants start at the model. We start at the data it depends on, because that is where AI projects usually fail."),
-    ("No junior hand-off", "You work directly with Atam, who does the work himself, from the first call to the final hand-over."),
-    ("Built to hand over", "Everything is documented, tested and taught. The goal is a team that owns the result, not one that depends on us."),
-]
+# Small decorative illustrations, shared by the home cards and the service pages.
+ART = {
+    "plan": '<strong>Opportunity shortlist</strong><span class="mini-rank">Weekly reporting</span><span class="mini-rank">Document review</span>',
+    "assist": '<strong>Team assistant</strong><span>Where is our travel policy?</span><span class="mini-answer">Employee handbook</span>',
+    "data": '<strong>Weekly report</strong><span class="mini-bars">'
+            + "".join(f'<i style="height:{h}%"></i>' for h in (28, 44, 36, 58, 50, 78, 66, 100)) + "</span>",
+}
+
+
+def art(kind):
+    return f'<div class="art art-{kind}" aria-hidden="true"><div class="mini">{ART[kind]}</div></div>'
 
 
 def steps(items):
@@ -587,7 +590,7 @@ def avatar(base=""):
     return '<div class="avatar" aria-hidden="true">AS</div>'
 
 
-def flow():
+def flow(base="", current=""):
     n = 0
     groups = []
     for title, sub_, links, steps_ in FLOW:
@@ -604,7 +607,7 @@ def flow():
                 <p>{what}</p>
                 <p class="pitch"><span>Where we pitch in</span>{pitch}</p>
               </li>""")
-        link_html = " ".join(f'<a class="link-arrow" href="{h}">{l}</a>' for h, l in links)
+        link_html = " ".join(f'<a class="link-arrow" href="{base}{h}">{l}</a>' for h, l in links if h != current)
         groups.append(f"""          <div class="flow-group">
             <div class="flow-group-head">
               <div><h3>{title}</h3><p>{sub_}</p></div>
@@ -621,7 +624,7 @@ def flow():
         <p class="section-intro">AI is the visible part. Most of the work, and most of the risk, sits in the steps before it. We cover the whole path, so nothing falls between two firms.</p>
 
         <div class="flow">
-          <a class="flow-strategy" href="ai-consulting/">
+          <a class="flow-strategy" href="{base}ai-consulting/">
             <span class="card-label">Before you build anything</span>
             <strong>Which AI use cases are actually worth it?</strong>
             <span class="flow-strategy-link">We find and rank them with you: AI consulting</span>
@@ -644,73 +647,38 @@ def example_link(slug, base=""):
     return f'\n            <a class="link-arrow card-link" href="{base}blog/{slug}/">Read how it works</a>'
 
 
-def examples_section():
-    tiles = "\n".join(f"""          <article class="example">
-            {icon(ic)}
-            <h3>{title}</h3>
-            <p>{text}</p>{example_link(slug)}
-          </article>""" for ic, label, title, text, gets, slug in EXAMPLES)
-    return f"""    <section class="section section-alt" id="examples">
-      <div class="wrap">
-        <p class="eyebrow">What that looks like</p>
-        <h2>Four jobs AI can take off your plate.</h2>
-        <div class="examples">
-{tiles}
-        </div>
-        <p class="examples-more"><a class="link-arrow" href="small-business/">See how we work with smaller teams</a></p>
-      </div>
-    </section>"""
-
-
 def home():
-    engage = "\n".join(f"""          <article class="engage-card">
-            <p class="engage-kicker">{k}</p>
-            <h3>{t}</h3>
-            <p class="best"><strong>Best when:</strong> {best}</p>
-            <p>{desc}</p>
-            <ul>
-{ul(li)}
-            </ul>
-          </article>""" for k, t, best, desc, li in ENGAGE)
+    pillars = "\n".join(f"""          <a class="pillar" href="{href}">
+            {art(kind)}
+            <div class="pillar-body">
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <span class="pillar-more">{more}</span>
+            </div>
+          </a>""" for kind, href, title, text, more in PILLARS)
 
-    why = "\n".join(f"          <li><h3>{a}</h3><p>{b}</p></li>" for a, b in WHY)
-    body = f"""    <section class="hero" id="top">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">AI &amp; data consulting · Ottawa, Canada</p>
-          <h1>You run the business. <em>We handle the AI.</em></h1>
-          <p class="lede">We find where AI will save you time or win you revenue, build it properly, and fix the data it depends on. Senior help, without hiring an AI team.</p>
-          <div class="actions">
-            {primary_cta("Tell us about your challenge")}
-            <a class="link-arrow" href="#examples">See what AI can do for you</a>
+    body = f"""    <section class="hero hero-home" id="top">
+      <div class="wrap">
+        <p class="eyebrow">AI &amp; data consulting · Ottawa</p>
+        <div class="hero-home-grid">
+          <h1>You run the business.<br><em>We handle the AI.</em></h1>
+          <div class="hero-side">
+            <p class="lede">Work directly with Atam Singh to choose an AI project, build a useful tool, or fix the data behind it.</p>
+            <div class="actions">
+              {primary_cta("Tell us about your challenge")}
+            </div>
           </div>
         </div>
 
-        {PIPELINE}
+        <h2 class="eyebrow pillars-head" id="services">How we can help</h2>
+        <div class="pillars">
+{pillars}
+        </div>
       </div>
 {experience()}
     </section>
 
-{examples_section()}
-
-{flow()}
-
-    <section class="section section-alt" id="engage">
-      <div class="wrap">
-        <p class="eyebrow">How we work</p>
-        <h2>Three ways to work with us.</h2>
-        <p class="section-intro">Start small or start big. An assessment is the lowest-risk way to begin.</p>
-        <div class="engage">
-{engage}
-        </div>
-      </div>
-    </section>
-
-{results([R["ai"], R["fast"], R["saved"]],
-         "The kind of outcomes you can expect.",
-         "Results Atam has led or delivered over the past decade.")}
-
-{home_blog()}    <section class="section" id="about">
+    <section class="section section-alt" id="about">
       <div class="wrap about">
         <div>
           <p class="eyebrow">Who you’ll work with</p>
@@ -726,13 +694,10 @@ def home():
             <a class="link-arrow" href="{LINKEDIN}" target="_blank" rel="noopener">Connect on LinkedIn</a>
           </div>
         </article>
-        <ul class="why">
-{why}
-        </ul>
       </div>
     </section>
 
-{contact()}"""
+{home_blog()}{contact()}"""
     return layout("", "AI & Data Consulting in Ottawa, Canada | AIDA Consulting Solutions",
                   "You run the business, we handle the AI. Senior AI and data consulting, based in Ottawa: we find where AI pays off, build it properly, and fix the data it depends on.",
                   body, "")
@@ -824,6 +789,33 @@ def bridge(b):
 """
 
 
+def example_block(e):
+    """A worked example on a service page. Illustrative, not a client story."""
+    if not e:
+        return ""
+    rows = "\n".join(f"            <li><span>{label}</span><p>{text}</p></li>" for label, text in e["rows"])
+    links = "\n            ".join(f'<a class="link-arrow" href="../blog/{slug}/">{label}</a>'
+                                 for slug, label in e["links"] if (ROOT / "posts" / f"{slug}.html").exists())
+    return f"""    <section class="section section-alt" id="example">
+      <div class="wrap example-block">
+        {art(e["art"])}
+        <div>
+          <p class="eyebrow">An example</p>
+          <h2>{e["heading"]}</h2>
+          <p class="section-intro">{e["text"]}</p>
+          <ol class="ba">
+{rows}
+          </ol>
+          <p class="example-links">
+            {links}
+          </p>
+        </div>
+      </div>
+    </section>
+
+"""
+
+
 def landing(p):
     pains = "\n".join(f"          <li>“{x}”</li>" for x in p["pains"])
     offers = "\n".join(f"""          <article class="card">
@@ -888,7 +880,7 @@ def landing(p):
       </div>
     </section>
 
-    <section class="section section-alt" id="how">
+{example_block(p.get("example"))}{flow("../", p["path"]) + chr(10) + chr(10) if p.get("flow") else ""}    <section class="section{"" if p.get("example") and not p.get("flow") else " section-alt"}" id="how">
       <div class="wrap">
         <p class="eyebrow">How it works</p>
         <h2>{p["steps_heading"]}</h2>
@@ -991,6 +983,18 @@ PAGES = [
             ("people", "Ongoing", "AI advisor", "A senior AI and data lead alongside your team, part-time, for as long as you need direction.",
              ["Tool and vendor decisions", "Design and architecture reviews", "Mentoring for your staff"]),
         ],
+        "example": {
+            "art": "plan",
+            "heading": "A ranked shortlist, not a strategy deck.",
+            "text": "A typical assessment, for a firm that suspects AI could help but cannot say where.",
+            "rows": [
+                ("Before", "A dozen ideas from staff and vendors, and no way to compare them."),
+                ("What we do", "Sit with the people doing the work, measure where the hours go, and check what information each idea depends on."),
+                ("After", "One page with the projects worth doing, in order: which is ready now, which needs a clean-up first, and which to leave alone."),
+            ],
+            "links": [("is-your-business-ready-for-ai", "Check whether you are ready"),
+                      ("why-ai-projects-fail", "Why most AI projects fail")],
+        },
         "steps_heading": "Find it. Prove it. Scale it.",
         "steps": [
             ("Find", "We talk to the people doing the work, look at your data, and shortlist the use cases worth pursuing."),
@@ -1043,6 +1047,18 @@ PAGES = [
             ("pipes", "Rescue", "Pilot rescue", "Already have a prototype that isn’t good enough to ship? We find out why and fix it.",
              ["A diagnosis of what is failing", "Fixes to retrieval, prompts and data", "A path to production"]),
         ],
+        "example": {
+            "art": "assist",
+            "heading": "“Where is our travel policy?” Answered in seconds, with the source.",
+            "text": "A typical first assistant, for a team that loses time searching shared drives and asking whoever has been there longest.",
+            "rows": [
+                ("Before", "Routine questions interrupt your most experienced people, and the answer depends on who was asked."),
+                ("What we build", "An assistant that reads your handbook, policies and past work, answers in plain language, and links to the page it used. People only see what they are allowed to see."),
+                ("After", "Staff get the same answer every time and can check it against the source. Your experienced people get their time back."),
+            ],
+            "links": [("chatbot-that-knows-your-business", "Read how it works"),
+                      ("let-ai-read-the-paperwork", "See AI reading the paperwork")],
+        },
         "steps_heading": "Ground it. Test it. Ship it.",
         "steps": [
             ("Ground", "We connect the AI to the right data and documents, so it answers from your facts, not its imagination."),
@@ -1089,19 +1105,25 @@ PAGES = [
             ("check", "Reliability", "Testing, CI/CD &amp; monitoring", "Changes that ship safely, and problems that are caught before your users see them.",
              ["Automated tests on every change", "Release pipelines for data", "Data quality rules and alerts"]),
         ],
+        "example": {
+            "art": "data",
+            "heading": "The Monday report that builds itself.",
+            "text": "A typical first data project, for a team that rebuilds the same report by hand every week.",
+            "rows": [
+                ("Before", "Someone spends hours copying numbers out of three systems into a spreadsheet, and two reports still disagree."),
+                ("What we build", "A pipeline that collects the numbers overnight, applies one agreed definition to each figure, and checks them before anyone sees them."),
+                ("After", "The report arrives on Monday morning without anyone touching it, and every dashboard shows the same figures."),
+            ],
+            "links": [("weekly-report-that-builds-itself", "Read how it works"),
+                      ("three-versions-of-every-customer", "See how one clean customer list is built")],
+        },
+        "flow": True,
         "steps_heading": "Diagnose. Rebuild. Automate.",
         "steps": [
             ("Diagnose", "We trace your pipelines end to end and measure where the time, cost and failures actually come from."),
             ("Rebuild", "We fix the highest-impact pieces first, in small increments you can verify against the old results."),
             ("Automate", "We add the tests, deployment and monitoring that keep it working, and train your team to run them."),
         ],
-        "bridge": {
-            "eyebrow": "Thinking about AI next?",
-            "heading": "This is the work that decides whether AI succeeds.",
-            "text": "Gartner predicts that 60% of AI projects not supported by AI-ready data will be abandoned, and 63% of organizations are not sure their data practices are up to it. Reliable pipelines and tested data are what make the difference.",
-            "src": ("Gartner, 2025", SRC_GARTNER),
-            "href": "ai-consulting/", "link": "See our AI consulting",
-        },
         "results": ["fast", "saved", "rules", "pb", "users", "release"],
         "results_heading": "Data engineering, measured.",
         "faq": [
