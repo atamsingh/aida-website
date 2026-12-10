@@ -457,3 +457,10 @@ mark.todo { background: #fff0b3; color: inherit; padding: 1px 2px; border-radius
 }
 @media (max-width: 600px) { .ba li { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .pillar, .pillar-more::after { transition: none; } }
+
+/* Footer switch between the page and its plain-text version for AI agents */
+.reader { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--deep-line); border-radius: 999px; font-size: 13px; }
+.reader-label { padding: 0 8px 0 10px; }
+.reader-opt { padding: 4px 12px; border-radius: 999px; }
+.reader-opt.is-on { background: var(--deep-ink); color: var(--deep); font-weight: 600; }
+a.reader-opt:hover { background: var(--deep-line); }

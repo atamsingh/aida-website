@@ -1,0 +1,33 @@
+# AIDA Consulting Solutions
+
+> AI and data consulting based in Ottawa, Canada, led by Atam Singh. The firm finds where AI will pay off for an organization, builds AI assistants and agents, and fixes the data they depend on.
+
+Each link below is the plain-text (Markdown) version of a page on https://www.aidaconsulting.ca. It carries the same content as the page people see. To contact the firm, book a 30-minute call at https://calendly.com/atamsingh-aidaconsulting/30min or use the form at https://www.aidaconsulting.ca/#contact
+
+## Overview
+
+- [Home](https://www.aidaconsulting.ca/index.md): What the firm does, who you work with, and recent posts.
+
+## Services
+
+- [AI for small and medium businesses](https://www.aidaconsulting.ca/small-business/index.md): You run the business, we handle the AI. Practical AI for small and medium-sized Canadian businesses: fixed scope, fixed fee, and no AI team required.
+- [AI consulting · Ottawa & across Canada](https://www.aidaconsulting.ca/ai-consulting/index.md): AI consulting for Canadian organizations. Find the AI use cases that will pay off, prove them with a pilot, and take them to production, with your data ready to support them.
+- [AI agents, assistants & RAG](https://www.aidaconsulting.ca/ai-agents/index.md): Custom AI agents, assistants and RAG systems grounded in your own data, built with the evaluation and guardrails needed for production. Based in Ottawa, serving Canada.
+- [Data engineering consulting](https://www.aidaconsulting.ca/data-engineering/index.md): Senior data engineering consulting in Ottawa, serving Canada. Pipeline build and rescue, warehouse modelling in dbt, cloud migration and cost reduction, testing and CI/CD.
+- [Data engineering & data quality](https://www.aidaconsulting.ca/ai-ready-data/index.md): Get your data ready for AI. Data engineering and data quality consulting: reliable pipelines, clean warehouse models and automated quality checks. Ottawa, serving Canada.
+- [Public sector · Ottawa](https://www.aidaconsulting.ca/public-sector/index.md): Ottawa-based data and AI consulting for the public sector, with experience at IRCC and EDC: data quality assessment, information architecture, responsible AI pilots and knowledge transfer.
+
+## Blog
+
+- [Let AI read the paperwork, and decide where a person checks](https://www.aidaconsulting.ca/blog/let-ai-read-the-paperwork/index.md): AI can now read invoices, forms and long documents. The value comes from deciding which details a person still checks.
+- [Small businesses are using AI, but only at the edges](https://www.aidaconsulting.ca/blog/using-ai-only-at-the-edges/index.md): A new CFIB survey finds 21% of small businesses use AI, but only 1% use it across most of their operations.
+- [A chatbot that actually knows your business](https://www.aidaconsulting.ca/blog/chatbot-that-knows-your-business/index.md): How an AI assistant can answer from your own documents and show its sources, and what has to be true for it to work.
+- [The weekly report that builds itself](https://www.aidaconsulting.ca/blog/weekly-report-that-builds-itself/index.md): The hours spent copying numbers into a weekly report can be automated, and it is mostly plumbing, not AI.
+- [Why most AI projects fail, and the boring fix](https://www.aidaconsulting.ca/blog/why-ai-projects-fail/index.md): AI projects rarely fail because of the AI. They fail on scattered, untrusted information, and the fix is boring.
+- [Five signs your business is ready for AI, and three signs it isn’t](https://www.aidaconsulting.ca/blog/is-your-business-ready-for-ai/index.md): Eight quick tests to tell whether a first AI project will pay off, or whether “not yet” is the smarter answer.
+- [Why you have three versions of every customer](https://www.aidaconsulting.ca/blog/three-versions-of-every-customer/index.md): The same customer, spelled three ways in three systems: why it happens, what it costs, and the fix that comes before AI.
+- [Is your data safe with AI? Questions every Canadian business should ask](https://www.aidaconsulting.ca/blog/is-your-data-safe-with-ai/index.md): Seven plain questions to ask before business information goes into an AI tool, and three habits that lower risk.
+
+## Optional
+
+- [Privacy](https://www.aidaconsulting.ca/privacy/index.md): What personal information the website collects, why, and who handles it.

@@ -5,8 +5,10 @@ Edit the content in this file, then run:  python3 build.py
 It rewrites index.html, the landing pages and sitemap.xml. No dependencies.
 """
 import hashlib
+import html as html_lib
 import re
 from pathlib import Path
+from urllib.parse import urljoin
 
 ROOT = Path(__file__).parent
 SITE = "https://www.aidaconsulting.ca"
@@ -129,6 +131,7 @@ def layout(path, title, description, body, base, extra_head=""):
   <title>{title}</title>
   <meta name="description" content="{description}">
   <link rel="canonical" href="{SITE}/{path}">
+  <link rel="alternate" type="text/markdown" href="{SITE}/{path}index.md" title="Plain-text version of this page, for AI agents">
   <meta name="theme-color" content="#2a3060">
 
   <meta property="og:type" content="website">
@@ -196,6 +199,7 @@ def layout(path, title, description, body, base, extra_head=""):
 {footer_nav}
         <a href="{about}">About</a>
       </nav>
+      <p class="reader"><span class="reader-label">Read as</span><span class="reader-opt is-on">Human</span><a class="reader-opt" href="index.md" type="text/markdown" title="Plain-text version of this page, for AI agents">AI agent</a></p>
     </div>
   </footer>
 
@@ -540,6 +544,12 @@ EXAMPLES = [
      ["Duplicates found and merged", "Names and addresses standardized", "Checks that keep it clean"], "three-versions-of-every-customer"),
 ]
 
+BIO = [
+    "I have spent more than 10 years building data and AI systems: at Stripe, for nearly six years at Shopify, where I went from data engineer to staff data scientist and staff data developer, and on production AI at Fullscript. In the federal public sector I have led data quality and architecture work at IRCC and built master data pipelines at EDC.",
+    "I do the work myself, explain it in plain language, and leave your team able to run it.",
+]
+HOME_LEDE = "Work directly with Atam Singh to choose an AI project, build a useful tool, or fix the data behind it."
+
 # The three services on the home page: (illustration, page, title, one line, link text).
 PILLARS = [
     ("plan", "ai-consulting/", "Find where AI can help",
@@ -663,7 +673,7 @@ def home():
         <div class="hero-home-grid">
           <h1>You run the business.<br><em>We handle the AI.</em></h1>
           <div class="hero-side">
-            <p class="lede">Work directly with Atam Singh to choose an AI project, build a useful tool, or fix the data behind it.</p>
+            <p class="lede">{HOME_LEDE}</p>
             <div class="actions">
               {primary_cta("Tell us about your challenge")}
             </div>
@@ -689,8 +699,8 @@ def home():
           <div>
             <h3>Atam Singh</h3>
             <p class="role">Principal Engineer and Founder</p>
-            <p>I have spent more than 10 years building data and AI systems: at Stripe, for nearly six years at Shopify, where I went from data engineer to staff data scientist and staff data developer, and on production AI at Fullscript. In the federal public sector I have led data quality and architecture work at IRCC and built master data pipelines at EDC.</p>
-            <p>I do the work myself, explain it in plain language, and leave your team able to run it.</p>
+            <p>{BIO[0]}</p>
+            <p>{BIO[1]}</p>
             <a class="link-arrow" href="{LINKEDIN}" target="_blank" rel="noopener">Connect on LinkedIn</a>
           </div>
         </article>
@@ -1228,16 +1238,179 @@ PAGES = [
 ]
 
 
+# ------------------------------------------------- plain-text pages for AI agents
+# Every page also gets an index.md beside its index.html: the same content as
+# Markdown, generated from the same data. /llms.txt lists them all.
+
+def plain(text):
+    """Inline HTML to plain text."""
+    return " ".join(html_lib.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<br\s*/?>", " ", text))).split())
+
+
+def html_to_md(src, page_url):
+    """Converts the simple HTML used in posts and the privacy page to Markdown."""
+    s = re.sub(r'<p class="eyebrow">.*?</p>', "", src, flags=re.S)
+    s = re.sub(r"</?mark[^>]*>", "", s)
+    s = re.sub(r"<br\s*/?>", " ", s)
+    s = re.sub(r'<a\s[^>]*?href="([^"]+)"[^>]*>(.*?)</a>',
+               lambda m: f"[{m.group(2)}]({urljoin(page_url, m.group(1))})", s, flags=re.S)
+    s = re.sub(r"</?strong>", "**", s)
+    s = re.sub(r"</?em>", "*", s)
+
+    def ordered(m):
+        items = re.findall(r"<li[^>]*>(.*?)</li>", m.group(1), flags=re.S)
+        return "\n".join(f"{i}. {' '.join(t.split())}" for i, t in enumerate(items, 1)) + "\n\n"
+    s = re.sub(r"<ol[^>]*>(.*?)</ol>", ordered, s, flags=re.S)
+    s = re.sub(r"<li[^>]*>(.*?)</li>", lambda m: "- " + " ".join(m.group(1).split()) + "\n", s, flags=re.S)
+    s = re.sub(r"</ul>", "\n", s)
+    for tag, mark in (("h1", "#"), ("h2", "##"), ("h3", "###")):
+        s = re.sub(rf"<{tag}[^>]*>(.*?)</{tag}>", lambda m, k=mark: f"\n\n{k} {' '.join(m.group(1).split())}\n\n", s, flags=re.S)
+    s = re.sub(r"<blockquote[^>]*>(.*?)</blockquote>",
+               lambda m: "> " + " ".join(re.sub(r"<[^>]+>", "", m.group(1)).split()) + "\n\n", s, flags=re.S)
+    s = re.sub(r"<p[^>]*>(.*?)</p>", lambda m: " ".join(m.group(1).split()) + "\n\n", s, flags=re.S)
+    s = html_lib.unescape(re.sub(r"<[^>]+>", "", s))
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(line.strip() for line in s.splitlines())).strip()
+
+
+def md_page(path, body):
+    return (body.strip() + f"""
+
+## Get in touch
+
+- Book a 30-minute call with Atam Singh: {BOOKING_URL}
+- Send a message through the contact form: {SITE}/#contact
+- LinkedIn: {LINKEDIN}
+
+AIDA Consulting Solutions is an AI and data consultancy based in Ottawa, Ontario, Canada.
+
+---
+
+This is the plain-text version of {SITE}/{path}, generated from the same content for AI agents and other software. Every page on the site is listed at {SITE}/llms.txt
+""")
+
+
+def md_posts(posts):
+    return "\n".join(f"- [{p['title']}]({SITE}/blog/{p['slug']}/index.md): {p['summary']}" for p in posts)
+
+
+def home_md():
+    services = "\n".join(f"- [{title}]({SITE}/{href}index.md): {text}" for kind, href, title, text, more in PILLARS)
+    return md_page("", f"""# AIDA Consulting Solutions
+
+> AI and data consulting, based in Ottawa, Canada. You run the business. We handle the AI. {HOME_LEDE}
+
+## How we can help
+
+{services}
+
+More detail for particular readers: [small and medium businesses]({SITE}/small-business/index.md), [getting data ready for AI]({SITE}/ai-ready-data/index.md), [the public sector]({SITE}/public-sector/index.md).
+
+## Who you work with
+
+Atam Singh, Principal Engineer and Founder. In his words:
+
+> {BIO[0]}
+>
+> {BIO[1]}
+
+## From the blog
+
+{md_posts([p for p in available_posts() if p["featured"]][:4])}
+
+All posts: {SITE}/blog/index.md""")
+
+
+def landing_md(p):
+    out = [f"# {plain(p['h1'])}", f"> {plain(p['lede'])}",
+           "\n".join(f"- {plain(x)}" for x in p["points"]),
+           f"## The problem\n\n{plain(p['pain_heading'])}\n\n" + "\n".join(f"- “{plain(x)}”" for x in p["pains"])]
+    fact = p.get("fact")
+    if fact and not fact[3].startswith("#"):
+        out.append(f"{fact[0]}: {plain(fact[1])} (Source: {fact[2]}, {fact[3]})")
+    offers = []
+    for o in p["offers"]:
+        offers.append(f"### {plain(o[2])}\n\n{plain(o[3])}\n\n" + "\n".join(f"- {plain(g)}" for g in o[4]))
+    out.append(f"## What we do: {plain(p['offer_heading'])}\n\n" + "\n\n".join(offers))
+    e = p.get("example")
+    if e:
+        rows = "\n".join(f"- **{label}:** {plain(text)}" for label, text in e["rows"])
+        links = "\n".join(f"- [{label}]({SITE}/blog/{slug}/index.md)" for slug, label in e["links"]
+                          if (ROOT / "posts" / f"{slug}.html").exists())
+        out.append(f"## An example: {plain(e['heading'])}\n\n{plain(e['text'])} This is an illustration of a typical project, not a client case study.\n\n{rows}\n\n{links}")
+    out.append(f"## How it works: {plain(p['steps_heading'])}\n\n"
+               + "\n".join(f"{i}. **{plain(t)}.** {plain(d)}" for i, (t, d) in enumerate(p["steps"], 1)))
+    b = p.get("bridge")
+    if b:
+        source = f" (Source: {b['src'][0]}, {b['src'][1]})" if b.get("src") else ""
+        out.append(f"## {plain(b['heading'])}\n\n{plain(b['text'])}{source}\n\nRelated page: {SITE}/{b['href']}index.md")
+    out.append(f"## Results: {plain(p['results_heading'])}\n\nResults our founder, Atam Singh, has led or delivered.\n\n"
+               + "\n".join(f"- **{plain(R[k][0])}:** {plain(R[k][1])}" for k in p["results"]))
+    out.append("## Questions people ask first\n\n" + "\n\n".join(f"### {plain(q)}\n\n{plain(a)}" for q, a in p["faq"]))
+    return md_page(p["path"], "\n\n".join(out))
+
+
+def post_md(post):
+    date, _ = post_meta(post)
+    url = f"{SITE}/blog/{post['slug']}/"
+    return md_page(f"blog/{post['slug']}/", f"""# {plain(post['title'])}
+
+By {AUTHOR}, AIDA Consulting Solutions. Published {date}. Topic: {post['tag']}.
+
+{html_to_md(post_body(post), url)}""")
+
+
+def blog_index_md():
+    return md_page("blog/", f"""# AIDA Consulting blog
+
+> Plain-language posts about putting AI to work in a business, and the data it depends on. Written by {AUTHOR}.
+
+{md_posts(available_posts())}""")
+
+
+def privacy_md():
+    article = re.search(r'<article class="post">(.*?)</article>', privacy_page(), flags=re.S).group(1)
+    return md_page("privacy/", html_to_md(article, f"{SITE}/privacy/"))
+
+
+def llms_txt():
+    pages = "\n".join(f"- [{plain(p['eyebrow'])}]({SITE}/{p['path']}index.md): {plain(p['description'])}" for p in PAGES)
+    return f"""# AIDA Consulting Solutions
+
+> AI and data consulting based in Ottawa, Canada, led by {AUTHOR}. The firm finds where AI will pay off for an organization, builds AI assistants and agents, and fixes the data they depend on.
+
+Each link below is the plain-text (Markdown) version of a page on {SITE}. It carries the same content as the page people see. To contact the firm, book a 30-minute call at {BOOKING_URL} or use the form at {SITE}/#contact
+
+## Overview
+
+- [Home]({SITE}/index.md): What the firm does, who you work with, and recent posts.
+
+## Services
+
+{pages}
+
+## Blog
+
+{md_posts(available_posts())}
+
+## Optional
+
+- [Privacy]({SITE}/privacy/index.md): What personal information the website collects, why, and who handles it.
+"""
+
+
 def main():
     (ROOT / "index.html").write_text(home(), encoding="utf-8")
+    (ROOT / "index.md").write_text(home_md(), encoding="utf-8")
     urls = [f"{SITE}/"]
     for p in PAGES:
         out = ROOT / p["path"]
         out.mkdir(exist_ok=True)
         (out / "index.html").write_text(landing(p), encoding="utf-8")
+        (out / "index.md").write_text(landing_md(p), encoding="utf-8")
         urls.append(f"{SITE}/{p['path']}")
     (ROOT / "privacy").mkdir(exist_ok=True)
     (ROOT / "privacy/index.html").write_text(privacy_page(), encoding="utf-8")
+    (ROOT / "privacy/index.md").write_text(privacy_md(), encoding="utf-8")
     urls.append(f"{SITE}/privacy/")
     posts = available_posts()
     for post in posts:
@@ -1246,11 +1419,13 @@ def main():
     if posts:
         (ROOT / "blog").mkdir(exist_ok=True)
         (ROOT / "blog/index.html").write_text(blog_index(), encoding="utf-8")
+        (ROOT / "blog/index.md").write_text(blog_index_md(), encoding="utf-8")
         urls.append(f"{SITE}/blog/")
         for post in posts:
             out = ROOT / "blog" / post["slug"]
             out.mkdir(exist_ok=True)
             (out / "index.html").write_text(post_page(post), encoding="utf-8")
+            (out / "index.md").write_text(post_md(post), encoding="utf-8")
             urls.append(f"{SITE}/blog/{post['slug']}/")
             todo = post_body(post).count('class="todo"')
             if todo:
@@ -1260,6 +1435,7 @@ def main():
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+    (ROOT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
     print(f"Built {len(urls)} pages")
 
 

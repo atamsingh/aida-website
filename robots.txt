@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# AI agents and assistants are welcome here.
+# A plain-text guide to this site: https://www.aidaconsulting.ca/llms.txt
+
 Sitemap: https://www.aidaconsulting.ca/sitemap.xml
