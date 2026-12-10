@@ -199,12 +199,13 @@ def layout(path, title, description, body, base, extra_head=""):
 {footer_nav}
         <a href="{about}">About</a>
       </nav>
-      <p class="reader"><span class="reader-label">Read as</span><span class="reader-opt is-on">Human</span><a class="reader-opt" href="index.md" type="text/markdown" title="Plain-text version of this page, for AI agents">AI agent</a></p>
+      <p class="reader"><span class="reader-label">Read as</span><a class="reader-opt is-on" href="#top" data-view="human" aria-current="true">Human</a><a class="reader-opt" href="index.md" data-view="agent" type="text/markdown" title="See the plain-text version of this page that AI agents read">AI agent</a></p>
     </div>
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
   <script src="{base}assets/contact.js?v={version("assets/contact.js")}" defer></script>
+  <script src="{base}assets/reader.js?v={version("assets/reader.js")}" defer></script>
 </body>
 </html>
 """
