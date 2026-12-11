@@ -1,0 +1,47 @@
+<p class="lead">“AI-ready data” sounds like a project for a company with a data team. For a business of 30 people it means something smaller and more useful: the few records an AI tool would read are in one place, mean one thing, and someone owns them.</p>
+
+<h2>More businesses are planning for AI</h2>
+<p>Interest is rising quickly. In its <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/260831/dq260831a-eng.htm" target="_blank" rel="noopener">third-quarter 2026 Canadian Survey on Business Conditions</a>, Statistics Canada found that 25.2% of businesses plan to use AI in the next 12 months. That is up from 14.5% a year earlier and 10.6% two years earlier. Over the same period, the share with no plans at all fell from 71.8% to 52.7%.</p>
+
+<figure data-visual="what-ai-ready-data-means-1"></figure>
+
+<p>Plans are the easy part. Whether a first project works usually depends on what the AI is given to read, and that is where most of the work sits. I wrote about why projects stall in <a href="../why-ai-projects-fail/">why most AI projects fail</a>; this post is about what to do before you start.</p>
+
+<h2>What AI-ready means at your size</h2>
+<p>For a large company, getting data ready for AI can mean a warehouse, a catalogue and a team to run them. For a business your size it is much narrower. You do not need all of your data ready. You need the data behind one task ready.</p>
+<p>If the first project is an assistant that answers staff questions, the data is your handbook, your price list and a few policy documents. If it is a tool that drafts quotes, the data is your products, your prices and past quotes. Pick the task first, then look only at what that task needs.</p>
+<p>Data is ready when four things are true:</p>
+<ul>
+<li><strong>It lives in one known place.</strong> Not in three versions across email, a shared drive and someone’s desktop.</li>
+<li><strong>It means one thing.</strong> “Customer”, “active” and “revenue” have one agreed definition, written down.</li>
+<li><strong>It is current.</strong> There is a date on it, and an old version cannot quietly win.</li>
+<li><strong>Someone owns it.</strong> One person is responsible for keeping it right, and everyone knows who.</li>
+</ul>
+
+<h2>The four steps, in order</h2>
+<p>The order matters more than the tools. Each step is cheap on its own, and skipping one is what makes the AI look unreliable later.</p>
+
+<figure data-visual="what-ai-ready-data-means-2"></figure>
+
+<p>The first step is a list, not software: for the task you picked, write down each source of information and where it lives today. Most owners are surprised by how many copies turn up. The second step is choosing which copy wins and retiring the rest. The third step is writing the definitions down in plain words, which is where most disagreements surface. The last step is the one people skip: a person checks a sample of what the AI produces each week, so problems are caught early instead of being found by a customer.</p>
+
+<h2>The usual problems, and what they cost</h2>
+<p>The most common problem is duplicates. The same customer appears three times with three spellings, and an AI tool counts three customers. I covered how that happens in <a href="../three-versions-of-every-customer/">why you have three versions of every customer</a>. The fix is to pick one system as the master list and clean the others against it.</p>
+<p>The second is stale documents. An assistant that answers from last year’s price list is worse than no assistant, because it sounds confident. Put a date and an owner on every document the AI reads, and remove old versions rather than archiving them beside the new ones.</p>
+<p>The third is missing fields: quotes without a product code, invoices without a customer number. AI can sometimes fill gaps, but you then have to check every guess. It is usually cheaper to make the field required in the system where the record is created.</p>
+
+<h2>How to keep it ready</h2>
+<p>Data that is cleaned once drifts back within months. On one project I built a framework of more than 200 automated checks that watched over 30 datasets and flagged problems before anyone relied on the numbers. A business your size needs a far smaller version of the same idea: a handful of rules, such as “every invoice has a customer number” or “no two customers share an email address”, checked automatically every night.</p>
+<p>The weekly human check from the diagram is the other half. Automated rules catch broken records. A person reading a sample of real answers catches the things rules miss, like a policy that changed but was never updated. If you want help setting up either, that is the work described on our <a href="../../ai-ready-data/">AI-ready data</a> and <a href="../../data-engineering/">data engineering</a> pages.</p>
+
+<h2>When to skip this</h2>
+<p>If no task you would hand to AI depends on your own records, there is nothing to get ready yet. Drafting emails or summarizing a public report works fine with general tools. Do the preparation when you pick a task that needs your information, and only for that task.</p>
+
+<h2>What to do this week</h2>
+<ol>
+<li>Pick one task you would most like AI to help with, and write it down in one sentence.</li>
+<li>List every source of information that task would need, and where each one lives today.</li>
+<li>For each source, choose the one copy that wins and name the person who owns it.</li>
+<li>Write a one-line definition for any word on that list that two people might read differently.</li>
+<li>Put a recurring 15-minute slot in someone’s calendar to check a sample of results once the tool is running.</li>
+</ol>

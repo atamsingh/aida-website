@@ -62,6 +62,28 @@ This post is not reviewed before it goes live, so:
 - Do not write sentences that narrow who the advice is for ("this is only for small
   businesses"), and do not list tools as if they were the only ones Atam knows.
 
+## 6a. Charts and diagrams (one or two per post, when they help)
+A visual is worth adding when it shows something faster than a paragraph can. Add one
+or two, never more, and none at all if nothing in the post fits. Each is an empty
+placeholder on its own line where it belongs in the post, plus a JSON file:
+
+    <figure data-visual="<slug>-1"></figure>      in posts/<slug>.html
+    posts/visuals/<slug>-1.json                   the data; format in tools/visuals.py
+
+- **Chart** (`"type": "chart"`): use one when the post cites three or more comparable
+  numbers from ONE source you opened in this run (a trend over time, a split across
+  groups). Copy every number exactly as the source prints it, give the source's name and
+  URL in the JSON, and link that same URL in the post text near the numbers. Use the
+  source's own labels for categories (for example "Q3 2026"). Never estimate, round,
+  combine sources or fill a gap: if a value is missing, leave that category out.
+- **Diagram** (`"type": "diagram"`): use one for a process the post explains, three to
+  six steps, with `"person": true` on any step a person does. Diagrams hold no numbers.
+- Every visual needs a short title, a caption that says what the reader should notice,
+  and alt text (40+ characters) that states the main point for someone who cannot see it.
+- No em or en dashes, and no < or > characters, in any text in the JSON.
+- Do not draw charts or diagrams any other way: no images, SVG, tables or HTML of your
+  own. Number the files <slug>-1 and <slug>-2 in the order they appear.
+
 ## 7. Register it
 In `build.py`, add an entry at the TOP of the `POSTS` list:
 `{"slug": "…", "tag": "…", "featured": True, "date": "YYYY-MM-DD", "title": "…", "summary": "…", "description": "…"},`
@@ -74,15 +96,26 @@ you used a backlog topic, mark it as used.
 
 ## 8. Build and check
 1. `python3 build.py` must finish with `Built N pages` and no error.
-2. `python3 tools/check_site.py --strict-slug <slug>` must print `OK`.
-3. Re-read the finished post once more against sections 4 and 5: every number has a
+2. `python3 tools/check_site.py --strict-slug <slug> --fetch-sources` must print `OK`.
+   `--fetch-sources` opens each chart's source page now and fails if any chart number is
+   not on it. If the only failures are about a chart (its numbers cannot be confirmed, or
+   the source page cannot be opened), do not hold the post: delete that placeholder line
+   and its JSON file, rebuild, and re-check. Say in the report that the chart was dropped
+   and why.
+3. Run `python3 tools/screenshot_post.py <slug>` and look at both PNGs it prints
+   (desktop and phone). Check that each visual is legible, nothing overlaps or runs off
+   the edge, the bars match the numbers in the text, and the diagram reads in order. If
+   a visual looks wrong and you cannot fix it in the JSON, remove it as above. If no
+   Chrome is found, say so in the report and carry on.
+4. Re-read the finished post once more against sections 4 and 5: every number has a
    linked source you opened in this run; nothing about Atam goes beyond the brief.
 If something fails, fix it and re-run, at most twice.
 
 ## 9. If it still fails: hold, do not publish
-Move the post to `posts/_held/<slug>.html`, undo your changes to `build.py` and
-`posts/_TOPICS.md` (`git checkout -- build.py posts/_TOPICS.md`), run `python3 build.py`
-again, and report what failed. Do not commit.
+Move the post to `posts/_held/<slug>.html` and any of its visuals to
+`posts/_held/visuals/`, undo your changes to `build.py` and `posts/_TOPICS.md`
+(`git checkout -- build.py posts/_TOPICS.md`), run `python3 build.py` again, and report
+what failed. Do not commit.
 
 ## 10. Publish
 1. `git add -A` then `git commit -m "Blog: <title>"`.
@@ -93,13 +126,15 @@ again, and report what failed. Do not commit.
 
 ## 11. Report
 Reply with: the title, the category, the live URL
-(`https://www.aidaconsulting.ca/blog/<slug>/`), the sources you linked, and one of
+(`https://www.aidaconsulting.ca/blog/<slug>/`), the sources you linked, the visuals
+included (or dropped, and why), and one of
 "published", "committed locally, not pushed: <reason>" or "held: <reason>". If a
 notification tool is available to you, send the same one-line outcome with it.
 
 ## Limits
-Only create or change: the new file in `posts/`, the `POSTS` list in `build.py`,
-`posts/_TOPICS.md`, and the HTML and sitemap that `build.py` generates. Do not change
+Only create or change: the new file in `posts/`, its JSON files in `posts/visuals/`,
+the `POSTS` list in `build.py`, `posts/_TOPICS.md`, and the HTML, Markdown and sitemap
+that `build.py` generates. Do not edit `tools/`, `styles.css` or another post's visuals. Do not change
 any other page's wording, the styles, the contact form, `CNAME`, or anything outside
 this project. Do not run destructive git commands. Do not send email or post anywhere
 other than this repository.

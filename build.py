@@ -9,6 +9,10 @@ import html as html_lib
 import re
 from pathlib import Path
 from urllib.parse import urljoin
+import sys
+
+sys.path.insert(0, str(Path(__file__).parent / "tools"))
+import visuals  # noqa: E402  charts and diagrams in posts: see tools/visuals.py
 
 ROOT = Path(__file__).parent
 SITE = "https://www.aidaconsulting.ca"
@@ -331,6 +335,10 @@ AUTHOR = "Atam Singh"
 # Every post's "tag" must be one of these; they are the filter buttons on /blog/.
 CATEGORIES = ["Getting started", "AI agents and assistants", "Data foundations", "Cost and payoff", "Privacy and risk", "News"]
 POSTS = [
+    {"slug": "what-ai-ready-data-means", "tag": "Data foundations", "featured": True, "date": "2026-12-10",
+     "title": "What AI-ready data means for a 30-person company",
+     "summary": "You do not need all your data ready for AI, only the data behind one task. Four steps, in order, and how to keep it ready.",
+     "description": "What AI-ready data means for a smaller business: the four signs data is ready, the steps in order, the usual problems, and how to keep it ready."},
     {"slug": "let-ai-read-the-paperwork", "tag": "AI agents and assistants", "featured": True, "date": "2026-12-07",
      "title": "Let AI read the paperwork, and decide where a person checks",
      "summary": "AI can now read invoices, forms and long documents. The value comes from deciding which details a person still checks.",
@@ -343,7 +351,7 @@ POSTS = [
      "title": "A chatbot that actually knows your business",
      "summary": "How an AI assistant can answer from your own documents and show its sources, and what has to be true for it to work.",
      "description": "Generic chatbots know the internet, not your business. How an assistant can answer from your own documents, what makes it work, and when to skip it."},
-    {"slug": "weekly-report-that-builds-itself", "tag": "Data foundations", "featured": True, "date": "2026-11-25",
+    {"slug": "weekly-report-that-builds-itself", "tag": "Data foundations", "featured": False, "date": "2026-11-25",
      "title": "The weekly report that builds itself",
      "summary": "The hours spent copying numbers into a weekly report can be automated, and it is mostly plumbing, not AI.",
      "description": "How to automate the weekly report someone builds by hand: pull the numbers, agree the definitions, deliver on a schedule. No data team needed."},
@@ -479,7 +487,7 @@ def post_page(post):
         </div>
       </header>
       <div class="wrap post-wrap post-body">
-{post_body(post)}
+{visuals.expand(post_body(post))}
       </div>
       <div class="wrap post-wrap">
         <aside class="post-author">
@@ -1361,7 +1369,7 @@ def post_md(post):
 
 By {AUTHOR}, AIDA Consulting Solutions. Published {date}. Topic: {post['tag']}.
 
-{html_to_md(post_body(post), url)}""")
+{visuals.finish_md(html_to_md(visuals.expand_md(post_body(post)), url))}""")
 
 
 def blog_index_md():

@@ -69,6 +69,9 @@ and a fixed fee quoted before work starts. No prices or durations are published.
 Write ONE file, at the exact path given in your task prompt. It must be an HTML
 FRAGMENT, not a full page:
 - No <html>, <head>, <body>, <h1>, <style>, <script>, images, tables or inline styles.
+  Charts and diagrams are the one exception, and only as an empty placeholder on its own
+  line, `<figure data-visual="SLUG-1"></figure>`, backed by `posts/visuals/SLUG-1.json`
+  (see "Charts and diagrams" in `posts/_WEEKLY.md` and the format in `tools/visuals.py`).
   The site template adds the title, author, date and a contact call-to-action.
 - Allowed tags only: <p>, <h2>, <h3>, <ul>, <ol>, <li>, <strong>, <em>, <a>,
   <blockquote>, <mark class="todo">.

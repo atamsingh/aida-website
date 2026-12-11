@@ -9,7 +9,7 @@
 - [ ] A one-page AI guideline for your staff: what to put in it (Privacy and risk)
 - [ ] AI agents explained: when software should act, and when it should ask first (AI agents and assistants)
 - [ ] When a spreadsheet stops being enough: signs you need a proper database (Data foundations)
-- [ ] What "AI-ready data" means for a 30-person company (Data foundations)
+- [x] What "AI-ready data" means for a 30-person company (Data foundations)
 - [ ] Questions to ask an AI consultant before you hire one (Getting started)
 - [ ] How to measure whether an AI project paid off (Cost and payoff)
 - [ ] Your cloud bill keeps creeping up: where to look first (Cost and payoff)
@@ -23,3 +23,4 @@
 - 2026-11-25, is-your-data-safe-with-ai, Is your data safe with AI? Questions every Canadian business should ask (Statistics Canada)
 - 2026-12-03, using-ai-only-at-the-edges, Small businesses are using AI, but only at the edges (News; CFIB: https://www.cfib-fcei.ca/en/research-economic-analysis/new-phase-of-exploration-ai-usage-and-workforce-impact-in-small-businesses)
 - 2026-12-07, let-ai-read-the-paperwork, Let AI read the paperwork, and decide where a person checks (backlog topic; no external sources)
+- 2026-12-10, what-ai-ready-data-means, What AI-ready data means for a 30-person company (backlog topic; Statistics Canada: https://www150.statcan.gc.ca/n1/daily-quotidien/260831/dq260831a-eng.htm; first post with a chart and a diagram)

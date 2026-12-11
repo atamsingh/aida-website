@@ -1,0 +1,12 @@
+{
+  "type": "diagram",
+  "title": "Getting the data behind one task ready for AI",
+  "alt": "Four steps in order: list where the information lives, pick the one copy that wins, write down what each term means, then a person checks a sample of the AI's answers every week.",
+  "caption": "Do this only for the data your first AI task needs, not for everything you have.",
+  "steps": [
+    {"label": "List the sources", "note": "Every place the task's information lives today"},
+    {"label": "Pick the copy that wins", "note": "Retire the others, and name an owner"},
+    {"label": "Write the definitions", "note": "One plain meaning for each term"},
+    {"label": "Check a sample weekly", "note": "Catch problems before customers do", "person": true}
+  ]
+}

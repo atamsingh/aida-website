@@ -1,0 +1,14 @@
+{
+  "type": "chart",
+  "title": "Canadian businesses planning to use AI in the next 12 months",
+  "alt": "Bar chart. Businesses planning to use AI rose from 10.6% in Q3 2024 to 14.5% in Q3 2025 and 25.2% in Q3 2026, while those with no plans fell from 71.8% to 66.7% and then 52.7%.",
+  "caption": "Share of Canadian businesses, third quarter of each year. The rest were unsure or gave no answer.",
+  "unit": "%",
+  "categories": ["Q3 2024", "Q3 2025", "Q3 2026"],
+  "series": [
+    {"name": "Plan to use AI", "values": [10.6, 14.5, 25.2]},
+    {"name": "No plans", "values": [71.8, 66.7, 52.7]}
+  ],
+  "source": {"name": "Statistics Canada, Canadian Survey on Business Conditions, third quarter 2026",
+             "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/260831/dq260831a-eng.htm"}
+}

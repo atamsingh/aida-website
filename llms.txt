@@ -19,6 +19,7 @@ Each link below is the plain-text (Markdown) version of a page on https://www.ai
 
 ## Blog
 
+- [What AI-ready data means for a 30-person company](https://www.aidaconsulting.ca/blog/what-ai-ready-data-means/index.md): You do not need all your data ready for AI, only the data behind one task. Four steps, in order, and how to keep it ready.
 - [Let AI read the paperwork, and decide where a person checks](https://www.aidaconsulting.ca/blog/let-ai-read-the-paperwork/index.md): AI can now read invoices, forms and long documents. The value comes from deciding which details a person still checks.
 - [Small businesses are using AI, but only at the edges](https://www.aidaconsulting.ca/blog/using-ai-only-at-the-edges/index.md): A new CFIB survey finds 21% of small businesses use AI, but only 1% use it across most of their operations.
 - [A chatbot that actually knows your business](https://www.aidaconsulting.ca/blog/chatbot-that-knows-your-business/index.md): How an AI assistant can answer from your own documents and show its sources, and what has to be true for it to work.
