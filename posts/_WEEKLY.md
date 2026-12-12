@@ -83,6 +83,9 @@ placeholder on its own line where it belongs in the post, plus a JSON file:
 - No em or en dashes, and no < or > characters, in any text in the JSON.
 - Do not draw charts or diagrams any other way: no images, SVG, tables or HTML of your
   own. Number the files <slug>-1 and <slug>-2 in the order they appear.
+- Any other image (a cover, a hero or a social image) must follow `VISUAL_STYLE.md` at
+  the repository root. This run does not create such images; if a post would benefit
+  from one, say so in your end-of-run summary instead.
 
 ## 7. Register it
 In `build.py`, add an entry at the TOP of the `POSTS` list:
@@ -95,7 +98,9 @@ In `posts/_TOPICS.md`, add a line to the log (date, slug, title, source links) a
 you used a backlog topic, mark it as used.
 
 ## 8. Build and check
-1. `python3 build.py` must finish with `Built N pages` and no error.
+1. `python3 build.py` must finish with `Built N pages` and no error. It adds the post's
+   structured data (BlogPosting, with author and dates) and its sitemap `<lastmod>` by
+   itself: do not write either by hand.
 2. `python3 tools/check_site.py --strict-slug <slug> --fetch-sources` must print `OK`.
    `--fetch-sources` opens each chart's source page now and fails if any chart number is
    not on it. If the only failures are about a chart (its numbers cannot be confirmed, or
@@ -133,8 +138,8 @@ notification tool is available to you, send the same one-line outcome with it.
 
 ## Limits
 Only create or change: the new file in `posts/`, its JSON files in `posts/visuals/`,
-the `POSTS` list in `build.py`, `posts/_TOPICS.md`, and the HTML, Markdown and sitemap
-that `build.py` generates. Do not edit `tools/`, `styles.css` or another post's visuals. Do not change
+the `POSTS` list in `build.py`, `posts/_TOPICS.md`, and the HTML, Markdown, sitemap and
+`lastmod.json` that `build.py` generates. Do not edit `tools/`, `styles.css` or another post's visuals. Do not change
 any other page's wording, the styles, the contact form, `CNAME`, or anything outside
 this project. Do not run destructive git commands. Do not send email or post anywhere
 other than this repository.

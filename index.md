@@ -1,6 +1,6 @@
 # AIDA Consulting Solutions
 
-> AI and data consulting, based in Ottawa, Canada. You run the business. We handle the AI. Work directly with Atam Singh to choose an AI project, build a useful tool, or fix the data behind it.
+> AI and data consulting. You run the business. We handle the AI. Work directly with Atam Singh to choose an AI project, build a useful tool, or fix the data behind it. Based in Ottawa, working with businesses in Ottawa, Toronto, Montreal and across Canada.
 
 ## How we can help
 
@@ -9,6 +9,8 @@
 - [Get your data in order](https://www.aidaconsulting.ca/data-engineering/index.md): Bring scattered records together for reporting you can trust.
 
 More detail for particular readers: [small and medium businesses](https://www.aidaconsulting.ca/small-business/index.md), [getting data ready for AI](https://www.aidaconsulting.ca/ai-ready-data/index.md), [the public sector](https://www.aidaconsulting.ca/public-sector/index.md).
+
+By industry: [accounting firms](https://www.aidaconsulting.ca/accounting-firms/index.md), [law firms](https://www.aidaconsulting.ca/law-firms/index.md), [property management](https://www.aidaconsulting.ca/property-management/index.md), [immigration consultants](https://www.aidaconsulting.ca/immigration-consultants/index.md), [clinics](https://www.aidaconsulting.ca/clinics/index.md).
 
 ## Who you work with
 
@@ -33,7 +35,7 @@ All posts: https://www.aidaconsulting.ca/blog/index.md
 - Send a message through the contact form: https://www.aidaconsulting.ca/#contact
 - LinkedIn: https://www.linkedin.com/in/atamsingh
 
-AIDA Consulting Solutions is an AI and data consultancy based in Ottawa, Ontario, Canada.
+AIDA Consulting Solutions is an AI and data consultancy based in Ottawa, Ontario, working with businesses in Ottawa, Toronto, Montreal and across Canada.
 
 ---
 

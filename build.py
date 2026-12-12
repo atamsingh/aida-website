@@ -4,9 +4,12 @@
 Edit the content in this file, then run:  python3 build.py
 It rewrites index.html, the landing pages and sitemap.xml. No dependencies.
 """
+import datetime
 import hashlib
 import html as html_lib
+import json
 import re
+import subprocess
 from pathlib import Path
 from urllib.parse import urljoin
 import sys
@@ -49,6 +52,7 @@ GOOGLE_ADS_ID = ""
 GOOGLE_ADS_LEAD_LABEL = ""
 GOOGLE_ADS_BOOKING_LABEL = ""
 PRIVACY_UPDATED = "November 25, 2026"
+PRIVACY_DATE = "2026-11-25"  # the same date, for the sitemap; change both together
 
 
 def google_tag():
@@ -74,6 +78,52 @@ LOGO = (ROOT / "partials/logo-mark.svg").read_text().strip()
 def version(name):
     """Short content hash, appended to asset URLs so browsers pick up changes."""
     return hashlib.md5((ROOT / name).read_bytes()).hexdigest()[:8]
+
+
+# ---------------------------------------------------------------- last-modified dates
+# lastmod.json remembers, for every page, a hash of its main content and the date that
+# content last changed. The sitemap's <lastmod> and each post's dateModified come from
+# it, so a date moves only when the words on that page move (not when the footer or the
+# stylesheet changes). It is rewritten by every build; commit it with the pages.
+LASTMOD_FILE = ROOT / "lastmod.json"
+LASTMOD = json.loads(LASTMOD_FILE.read_text()) if LASTMOD_FILE.exists() else {}
+TODAY = datetime.date.today().isoformat()
+_seen = set()
+
+
+def _git_date(rel):
+    """Date of the last commit that changed a generated file, used once to seed a page."""
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=ROOT,
+                             capture_output=True, text=True, timeout=10).stdout.strip()
+        return out or None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def lastmod(path, content, seed=None):
+    """Date the main content of SITE/path last changed. content: the page's main text."""
+    content = re.sub(r"\?v=[0-9a-f]{8}", "", content)
+    digest = hashlib.sha1(content.encode("utf-8")).hexdigest()[:16]
+    entry = LASTMOD.get(path)
+    if entry and entry["hash"] == digest:
+        date = entry["date"]
+    elif entry:
+        date = TODAY
+    else:
+        date = seed or _git_date(f"{path}index.html") or TODAY
+    if seed and date < seed:
+        date = seed
+    LASTMOD[path] = {"hash": digest, "date": date}
+    _seen.add(path)
+    return date
+
+
+def main_content(page_html):
+    """The part of a page whose changes count as an update: a post's article, else <main>."""
+    m = (re.search(r'<article class="post">.*?</article>', page_html, flags=re.S)
+         or re.search(r"<main\b.*?</main>", page_html, flags=re.S))
+    return m.group(0) if m else page_html
 
 # Sources for the market figures quoted on the pages.
 SRC_STATCAN = "https://www150.statcan.gc.ca/n1/daily-quotidien/260831/dq260831a-eng.htm"
@@ -115,6 +165,92 @@ def ul(items, indent="              "):
     return "\n".join(f"{indent}<li>{i}</li>" for i in items)
 
 
+# ---------------------------------------------------------------- structured data (JSON-LD)
+# Read by search engines. Home page: the full Organization. Blog posts: BlogPosting
+# (a kind of Article) with author and dates. Pages that show questions and answers:
+# FAQPage, built from the same text the visitor sees.
+LEGAL_NAME = "AIDA Consulting Solutions Inc."
+# The company's own LinkedIn page, if it has one. Atam's profile is used for him (founder).
+COMPANY_LINKEDIN = ""
+ORG_ID = f"{SITE}/#organization"
+PERSON_ID = f"{SITE}/#atam"
+AREA_SERVED = [
+    {"@type": "City", "name": "Ottawa", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ontario"}},
+    {"@type": "City", "name": "Toronto", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ontario"}},
+    {"@type": "City", "name": "Montreal", "containedInPlace": {"@type": "AdministrativeArea", "name": "Quebec"}},
+    {"@type": "Country", "name": "Canada"},
+]
+LOGO_URL = f"{SITE}/assets/logo-email.png"
+
+
+def jsonld(data):
+    text = json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    return f'  <script type="application/ld+json">\n{text}\n  </script>\n'
+
+
+def founder():
+    return {"@type": "Person", "@id": PERSON_ID, "name": AUTHOR, "url": f"{SITE}/#about",
+            "jobTitle": "Principal Engineer and Founder", "sameAs": [LINKEDIN]}
+
+
+def publisher():
+    """Short form of the organization, for pages other than home."""
+    return {"@type": "Organization", "@id": ORG_ID, "name": "AIDA Consulting Solutions", "url": f"{SITE}/",
+            "logo": {"@type": "ImageObject", "url": LOGO_URL, "width": 256, "height": 228}}
+
+
+def home_ld():
+    org = {
+        "@type": "ProfessionalService",
+        "@id": ORG_ID,
+        "name": "AIDA Consulting Solutions",
+        "legalName": LEGAL_NAME,
+        "alternateName": "AIDA Consulting",
+        "url": f"{SITE}/",
+        "logo": {"@type": "ImageObject", "url": LOGO_URL, "width": 256, "height": 228},
+        "image": f"{SITE}/assets/og.png",
+        "description": "Ottawa-based AI and data consulting for businesses in Ottawa, Toronto, Montreal and across Canada: "
+                       "AI strategy, AI agents and assistants, data engineering and data quality.",
+        "founder": founder(),
+        "areaServed": AREA_SERVED,
+        "address": {"@type": "PostalAddress", "addressLocality": "Ottawa", "addressRegion": "ON", "addressCountry": "CA"},
+        "knowsAbout": ["Artificial intelligence consulting", "Generative AI", "AI agents",
+                       "Retrieval-augmented generation", "Data engineering", "Data quality", "Data governance"],
+    }
+    if COMPANY_LINKEDIN:
+        org["sameAs"] = [COMPANY_LINKEDIN]
+    site = {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "AIDA Consulting Solutions",
+            "alternateName": "AIDA Consulting", "publisher": {"@id": ORG_ID}, "inLanguage": "en-CA"}
+    return jsonld({"@context": "https://schema.org", "@graph": [org, site]})
+
+
+def post_ld(post, modified):
+    return jsonld({
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": html_lib.unescape(post["title"]),
+        "description": html_lib.unescape(post["description"]),
+        "datePublished": post["date"],
+        "dateModified": modified,
+        "author": founder(),
+        "publisher": publisher(),
+        "image": f"{SITE}/assets/og.png",
+        "articleSection": post["tag"],
+        "inLanguage": "en-CA",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": f"{SITE}/blog/{post['slug']}/"},
+    })
+
+
+def faq_ld(faq):
+    """faq: the (question, answer) pairs shown on the page, as HTML."""
+    return jsonld({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": plain(q),
+                        "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in faq],
+    })
+
+
 # ---------------------------------------------------------------- layout
 
 def layout(path, title, description, body, base, extra_head=""):
@@ -127,6 +263,8 @@ def layout(path, title, description, body, base, extra_head=""):
     nav, footer_nav = links(True), links(False)
     footer_nav += '\n        <a href="%sprivacy/"%s>Privacy</a>' % (base, ' aria-current="page"' if path == "privacy/" else "")
     about = "#about" if path == "" else f"{base}#about"
+    sectors = "\n".join('        <a href="%s%s"%s>%s</a>' % (base, x["path"], ' aria-current="page"' if path == x["path"] else "", x["nav"])
+                        for x in SECTORS)
     return f"""<!doctype html>
 <html lang="en-CA">
 <head>
@@ -153,21 +291,7 @@ def layout(path, title, description, body, base, extra_head=""):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{base}styles.css?v={version("styles.css")}">
-{google_tag()}{extra_head}
-  <script type="application/ld+json">
-  {{
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "AIDA Consulting Solutions",
-    "url": "{SITE}/",
-    "description": "AI and data consulting: AI strategy, AI agents and assistants, data engineering and data quality.",
-    "founder": {{ "@type": "Person", "name": "Atam Singh", "sameAs": "{LINKEDIN}" }},
-    "areaServed": "CA",
-    "address": {{ "@type": "PostalAddress", "addressLocality": "Ottawa", "addressRegion": "ON", "addressCountry": "CA" }},
-    "knowsAbout": ["Artificial intelligence consulting", "Generative AI", "AI agents", "Retrieval-augmented generation", "Data engineering", "Data quality", "Data governance"]
-  }}
-  </script>
-</head>
+{google_tag()}{extra_head}</head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
 
@@ -198,10 +322,14 @@ def layout(path, title, description, body, base, extra_head=""):
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>© <span id="year">2026</span> AIDA Consulting Solutions · Ottawa, Canada</p>
+      <p>© <span id="year">2026</span> AIDA Consulting Solutions · Based in Ottawa, working across Canada</p>
       <nav aria-label="Footer">
 {footer_nav}
         <a href="{about}">About</a>
+      </nav>
+      <nav class="footer-sectors" aria-label="Industries">
+        <span>Industries</span>
+{sectors}
       </nav>
     </div>
   </footer>
@@ -498,14 +626,9 @@ def post_page(post):
     </article>
 {more}
 {contact("Want to talk through how this applies to you?", "Tell us what you do and where the time goes. We will tell you honestly whether we can help.", page="Blog: " + post['title'], base="../../")}"""
-    ld = f"""  <script type="application/ld+json">
-  {{ "@context": "https://schema.org", "@type": "BlogPosting", "headline": "{post['title']}", "datePublished": "{post['date']}",
-    "author": {{ "@type": "Person", "name": "{AUTHOR}", "url": "{LINKEDIN}" }},
-    "publisher": {{ "@type": "Organization", "name": "AIDA Consulting Solutions" }},
-    "mainEntityOfPage": "{SITE}/blog/{post['slug']}/" }}
-  </script>
-"""
-    return layout(f"blog/{post['slug']}/", f"{post['title']} | AIDA Consulting", post["description"], body, "../../", ld)
+    path = f"blog/{post['slug']}/"
+    ld = post_ld(post, lastmod(path, main_content(body), post["date"]))
+    return layout(path, f"{post['title']} | AIDA Consulting", post["description"], body, "../../", ld)
 
 
 # ---------------------------------------------------------------- home page
@@ -561,7 +684,8 @@ BIO = [
     "I have spent more than 10 years building data and AI systems: at Stripe, for nearly six years at Shopify, where I went from data engineer to staff data scientist and staff data developer, and on production AI at Fullscript. In the federal public sector I have led data quality and architecture work at IRCC and built master data pipelines at EDC.",
     "I do the work myself, explain it in plain language, and leave your team able to run it.",
 ]
-HOME_LEDE = "Work directly with Atam Singh to choose an AI project, build a useful tool, or fix the data behind it."
+HOME_LEDE = ("Work directly with Atam Singh to choose an AI project, build a useful tool, or fix the data behind it. "
+             "Based in Ottawa, working with businesses in Ottawa, Toronto, Montreal and across Canada.")
 
 # The three services on the home page: (illustration, page, title, one line, link text).
 PILLARS = [
@@ -682,7 +806,7 @@ def home():
 
     body = f"""    <section class="hero hero-home" id="top">
       <div class="wrap">
-        <p class="eyebrow">AI &amp; data consulting · Ottawa</p>
+        <p class="eyebrow">AI &amp; data consulting · Ottawa, Toronto, Montreal &amp; across Canada</p>
         <div class="hero-home-grid">
           <h1>You run the business.<br><em>We handle the AI.</em></h1>
           <div class="hero-side">
@@ -721,9 +845,9 @@ def home():
     </section>
 
 {home_blog()}{contact()}"""
-    return layout("", "AI & Data Consulting in Ottawa, Canada | AIDA Consulting Solutions",
-                  "You run the business, we handle the AI. Senior AI and data consulting, based in Ottawa: we find where AI pays off, build it properly, and fix the data it depends on.",
-                  body, "")
+    return layout("", "AI Consulting in Ottawa, Toronto & Montreal | AIDA Consulting Solutions",
+                  "AI and data consulting in Ottawa, Toronto, Montreal and across Canada. We find where AI pays off, build it properly, and fix the data it depends on.",
+                  body, "", home_ld())
 
 
 # ---------------------------------------------------------------- privacy page
@@ -839,6 +963,39 @@ def example_block(e):
 """
 
 
+def results_intro(p):
+    if p.get("sector"):
+        return ("Results our founder, Atam Singh, has led or delivered in other settings. "
+                "They show the kind of work, not results for a firm like yours.")
+    return "Results our founder, Atam Singh, has led or delivered."
+
+
+def faq_intro(p):
+    # Sector pages name no employer, so they can be shared without that context.
+    if p.get("sector"):
+        return 'Led by <a href="../#about">Atam Singh</a>, a principal engineer with 10+ years in data and AI. You work with him directly.'
+    return ('Led by <a href="../#about">Atam Singh</a>, a principal engineer with 10+ years in data and AI and '
+            'experience at Stripe, Shopify and Fullscript. You work with him directly.')
+
+
+# Hero image for each sector page: an old, cluttered way of working on the left and a
+# simpler AI-assisted version on the right (see VISUAL_STYLE.md). 1200x900 JPGs.
+SECTOR_IMAGES = {
+    "accounting-firms/": "An old paper ledger surrounded by loose receipts, its right half turned into a clean holographic book, with one glowing page lifting out.",
+    "law-firms/": "A tall bundle of worn case files tied with red ribbon beside one slim holographic folder, with the key document rising out of it.",
+    "property-management/": "A huge jumbled ring of old building keys beside just three clean holographic keys.",
+    "immigration-consultants/": "A rubber stamp on a messy pile of paper forms beside one clean holographic sheet with a glowing approval mark.",
+    "clinics/": "A clipboard buried in paper forms and sticky notes, its right half holographic with one clean sheet and a completed form lifting off.",
+}
+
+
+def sector_figure(p):
+    slug = p["path"].strip("/")
+    return f"""        <figure class="sector-hero">
+          <img src="../assets/sectors/{slug}.jpg" width="1200" height="900" decoding="async" fetchpriority="high" alt="{SECTOR_IMAGES[p["path"]]}">
+        </figure>"""
+
+
 def landing(p):
     pains = "\n".join(f"          <li>“{x}”</li>" for x in p["pains"])
     offers = "\n".join(f"""          <article class="card">
@@ -863,6 +1020,15 @@ def landing(p):
           <a href="{fact[3]}"{'' if fact[3].startswith('#') else ' target="_blank" rel="noopener"'}>{fact[2]}</a>
         </aside>""" if fact else ""
 
+    hero_points = f"""      <div class="wrap">
+        <ul class="points points-strip">
+{points}
+        </ul>
+      </div>
+""" if p.get("sector") else ""
+    hero_side = sector_figure(p) if p.get("sector") else f"""        <ul class="points">
+{points}
+        </ul>"""
     body = f"""    <section class="hero hero-landing" id="top">
       <div class="wrap hero-grid">
         <div>
@@ -874,11 +1040,9 @@ def landing(p):
             <a class="link-arrow" href="#offer">See what you get</a>
           </div>
         </div>
-        <ul class="points">
-{points}
-        </ul>
+{hero_side}
       </div>
-{experience("../")}
+{hero_points}{"" if p.get("sector") else experience("../")}
     </section>
 
     <section class="section section-alt" id="problem">
@@ -914,15 +1078,14 @@ def landing(p):
     </section>
 
 {bridge(p.get("bridge"))}
-{results([R[k] for k in p["results"]], p["results_heading"],
-         "Results our founder, Atam Singh, has led or delivered.")}
+{results([R[k] for k in p["results"]], p["results_heading"], results_intro(p))}
 
     <section class="section" id="faq">
       <div class="wrap split">
         <div>
           <p class="eyebrow">Questions</p>
           <h2>What people ask us first.</h2>
-          <p class="section-intro">Led by <a href="../#about">Atam Singh</a>, a principal engineer with 10+ years in data and AI and experience at Stripe, Shopify and Fullscript. You work with him directly.</p>
+          <p class="section-intro">{faq_intro(p)}</p>
         </div>
         <div class="faq">
 {faq}
@@ -931,7 +1094,7 @@ def landing(p):
     </section>
 
 {contact(p["contact_heading"], p["contact_text"], p["topic"], p["eyebrow"].replace("&amp;", "&"), base="../")}"""
-    return layout(p["path"], p["title"], p["description"], body, "../")
+    return layout(p["path"], p["title"], p["description"], body, "../", faq_ld(p["faq"]))
 
 
 PAGES = [
@@ -982,11 +1145,11 @@ PAGES = [
     {
         "path": "ai-consulting/",
         "topic": "AI strategy: where to start",
-        "title": "AI Consulting in Ottawa & Across Canada | AIDA Consulting",
-        "description": "AI consulting for Canadian organizations. Find the AI use cases that will pay off, prove them with a pilot, and take them to production, with your data ready to support them.",
-        "eyebrow": "AI consulting · Ottawa &amp; across Canada",
+        "title": "AI Consulting in Ottawa, Toronto & Montreal | AIDA Consulting",
+        "description": "AI consultants for organizations in Ottawa, Toronto, Montreal and across Canada. Find the AI use cases that pay off, pilot them, and take them to production.",
+        "eyebrow": "AI consulting · Ottawa, Toronto, Montreal &amp; across Canada",
         "h1": "AI consulting for organizations that want <em>results, not experiments.</em>",
-        "lede": "Not sure where AI fits, or stuck after a promising demo? We help you find the use cases that will pay off, build them properly, and make sure your data can support them.",
+        "lede": "We are AI consultants based in Ottawa, working with organizations in Ottawa, Toronto, Montreal and across Canada. Not sure where AI fits, or stuck after a promising demo? We help you find the use cases that will pay off, build them properly, and make sure your data can support them.",
         "cta": "Book an AI conversation",
         "points": ["Senior consultant, hands-on from day one", "Vendor-neutral advice on tools and models", "Privacy and data residency designed in", "Plain-language findings, not jargon"],
         "pain_heading": "Everyone is talking about AI. Few know what to do on Monday.",
@@ -1038,6 +1201,7 @@ PAGES = [
             ("Does our data need to be in good shape first?", "No. Finding out what state your data is in is part of the assessment. If it needs work before AI will succeed, we will tell you exactly what, and we can do that work too."),
             ("Which AI tools and models do you use?", "We are vendor-neutral. We have built with OpenAI models, open-source models from Hugging Face, and frameworks such as LangGraph, LangChain and Pydantic AI, and we recommend what fits your needs and budget."),
             ("How do you handle privacy and sensitive data?", "Privacy and data-residency requirements are designed in from the start. Atam has delivered data systems under Canada–US data residency restrictions and large-scale privacy compliance programmes."),
+            ("Do you only work with organizations in Ottawa?", "No. We are based in Ottawa and work with organizations in Ottawa, Toronto, Montreal and elsewhere in Canada. Most of the work runs well over video calls and shared documents, and we meet in person when it helps."),
         ],
         "contact_heading": "Wondering where AI fits in your organization?",
         "contact_text": "Tell us what you do and where the time goes. We will tell you honestly whether AI can help.",
@@ -1251,6 +1415,303 @@ PAGES = [
 ]
 
 
+# ---------------------------------------------------------------- sector pages
+# One page per sector: its real data and AI problems, and what AIDA does about them.
+# Linked from the footer, not the header. Rules for these pages: no clients, results
+# or testimonials that did not happen; the example is labelled as an illustration;
+# no employer is named (see faq_intro and results_intro).
+ILLUSTRATION = "An illustration of a typical first project, not a client story."
+
+SECTORS = [
+    {
+        "path": "accounting-firms/", "nav": "Accounting firms", "sector": True,
+        "topic": "AI strategy: where to start",
+        "title": "AI & Data for Accounting Firms in Canada | AIDA Consulting",
+        "description": "AI and data help for Canadian accounting firms: client documents read and sorted, answers from your own procedures, and reporting that builds itself.",
+        "eyebrow": "Accounting firms",
+        "h1": "Less time chasing slips. <em>More time on advice.</em>",
+        "lede": "Tax season runs on documents: slips, receipts, statements and the emails that chase them. We help accounting firms use AI to read and sort that paperwork, keep client data clean across systems, and get the numbers partners need without building reports by hand.",
+        "cta": "Start a conversation",
+        "points": ["Documents sorted for staff", "Confidential by design", "Works with your software", "You work with Atam directly"],
+        "pain_heading": "Busy season is mostly paperwork.",
+        "pains": [
+            "We spend the first weeks of tax season chasing missing slips.",
+            "Every client sends documents a different way: email, portal, photos, paper.",
+            "Staff retype numbers from statements we already have as PDFs.",
+            "Our client list lives in three systems and none of them agree.",
+        ],
+        "offer_heading": "Where AI and better data help a firm.",
+        "offers": [
+            ("doc", "Intake", "Client documents read and sorted", "AI reads T-slips, receipts and statements as they arrive, files them to the right client and year, and flags what is still missing.",
+             ["Documents matched to client and tax year", "A missing-documents list for each client", "Staff confirm anything uncertain"], "let-ai-read-the-paperwork"),
+            ("chat", "Knowledge", "Answers from your firm’s own procedures", "Staff ask how the firm handles a situation and get the answer from your checklists, procedures and templates, with the source attached.",
+             ["Answers linked to the source document", "Built on your procedures, not the internet", "Access limited to the right people"], "chatbot-that-knows-your-business"),
+            ("chart", "Reporting", "File status and capacity reporting", "Where every file stands, who is overloaded and what is late, pulled from your practice systems instead of a spreadsheet someone updates by hand.",
+             ["File status across the firm in one view", "Numbers pulled automatically", "Delivered on a schedule"], "weekly-report-that-builds-itself"),
+            ("check", "Clean data", "One clean client list", "Duplicate and outdated client records across your tax, practice management and bookkeeping tools found and merged.",
+             ["Duplicates found and merged", "Names and addresses standardized", "Checks that keep it clean"], "three-versions-of-every-customer"),
+        ],
+        "example": {
+            "art": "assist",
+            "heading": "Slips sorted as they arrive, not in April.",
+            "text": ILLUSTRATION,
+            "rows": [
+                ("Before", "Clients email photos, PDFs and forwarded statements. Staff open each one, work out whose it is and what it is, and keep a list of what is still missing."),
+                ("What we build", "A process that reads each document as it arrives, files it to the client and tax year, and updates the missing-documents list. Anything it is unsure about goes to a person."),
+                ("After", "Staff start each file with the documents sorted and the gaps known, and spend their time on the return, not the inbox."),
+            ],
+            "links": [("let-ai-read-the-paperwork", "Read how AI reads paperwork"),
+                      ("is-your-data-safe-with-ai", "Questions to ask about client data")],
+        },
+        "steps_heading": "Start with one bottleneck.",
+        "steps": [
+            ("Talk", "A 30-minute call about how work moves through your firm and where the hours go in busy season."),
+            ("Assess", "A short assessment with a fixed scope and fee, quoted before we start: what is worth automating, and what your data allows."),
+            ("Build", "We build the first piece, test it on real files with your staff, and train the team to run it."),
+        ],
+        "results": ["ai", "chatbot", "rules"],
+        "results_heading": "The same kind of work, done at scale.",
+        "faq": [
+            ("Is our clients’ information safe with AI tools?", "It can be, if the tools are chosen and set up for it. Before anything is built we agree where client data is stored and processed, who can see it, and whether any provider may use it to train models. Your firm has the final say, and we explain each choice in plain language."),
+            ("Will AI prepare the returns?", "No. We use AI for the work around the return: reading and sorting documents, finding answers and reporting. Your professionals keep the judgment and the sign-off."),
+            ("Does it work with our tax and practice software?", "Usually. Most of the value comes from connecting what you already use, not replacing it. We check what your systems can export or connect to during the assessment."),
+            ("When is the best time to start?", "Outside your busiest months, so staff have time to test the work on real files. For many firms that means the months after personal tax season."),
+        ],
+        "contact_heading": "Where does your firm lose the most hours?",
+        "contact_text": "Tell us how documents and work move through your firm. We will tell you honestly whether AI can help.",
+    },
+    {
+        "path": "law-firms/", "nav": "Law firms", "sector": True,
+        "topic": "AI strategy: where to start",
+        "title": "AI & Data for Law Firms in Canada | AIDA Consulting",
+        "description": "AI and data help for Canadian law firms: search your own precedents with sources, summarize long documents for review, and keep client and party data clean.",
+        "eyebrow": "Law firms",
+        "h1": "AI for law firms, <em>with a lawyer in the loop.</em>",
+        "lede": "Law firms run on documents, and on knowledge that lives in people’s heads and old files. We help firms put AI to work on both: searching precedents, summarizing long documents and keeping client and matter data clean, with every answer tied to its source and a lawyer checking what matters.",
+        "cta": "Start a conversation",
+        "points": ["Answers cite the source", "A lawyer reviews what matters", "Confidential by design", "You work with Atam directly"],
+        "pain_heading": "The knowledge is there. Finding it takes too long.",
+        "pains": [
+            "The best precedent is in someone’s folder, and they’re on holiday.",
+            "Associates spend hours summarizing documents before anyone can think about them.",
+            "Our conflict searches depend on client names typed five different ways.",
+            "We’ve all heard about AI inventing case law, so nobody wants to touch it.",
+        ],
+        "offer_heading": "Where AI and better data help a firm.",
+        "offers": [
+            ("chat", "Knowledge", "Search your own precedents and know-how", "Ask in plain language and get the relevant precedents, memos and clauses from your firm’s own files, with a link to each source.",
+             ["Answers that link to the source", "Built on your documents, not the internet", "Matter and client access rules respected"], "chatbot-that-knows-your-business"),
+            ("doc", "Documents", "Long documents summarized for review", "Contracts, disclosure and correspondence summarized, with parties, key terms and dates pulled out and flagged for a lawyer to confirm.",
+             ["Parties, terms and dates extracted", "Summaries that point to the page", "A lawyer confirms before anything is relied on"], "let-ai-read-the-paperwork"),
+            ("check", "Clean data", "Client and party data you can trust", "Duplicate and inconsistent client, party and matter records found and merged, so searches, conflict searches included, find what they should.",
+             ["Duplicates found and merged", "Names standardized across systems", "Checks that keep it clean"], "three-versions-of-every-customer"),
+            ("chart", "Reporting", "Matter and billing reporting", "Work in progress, realization and matter status from your practice management and billing systems, without a spreadsheet rebuilt every month.",
+             ["Figures pulled automatically", "One agreed definition for each number", "Delivered on a schedule"], "weekly-report-that-builds-itself"),
+        ],
+        "example": {
+            "art": "assist",
+            "heading": "“Have we drafted one of these before?” Answered with the files.",
+            "text": ILLUSTRATION,
+            "rows": [
+                ("Before", "A lawyer asks around or searches a shared drive by file name, and the firm’s best prior work is often missed."),
+                ("What we build", "A search assistant over the firm’s approved precedents and memos that answers in plain language and links to each document it used. It only shows files the person is allowed to see."),
+                ("After", "Lawyers start from the firm’s best prior work and can check every answer against its source."),
+            ],
+            "links": [("chatbot-that-knows-your-business", "Read how it works"),
+                      ("is-your-data-safe-with-ai", "Questions to ask about confidential data")],
+        },
+        "steps_heading": "Start with one practice area.",
+        "steps": [
+            ("Talk", "A 30-minute call about where lawyers and staff lose time, and what your firm will and won’t put into an AI tool."),
+            ("Assess", "A fixed-scope, fixed-fee assessment that ranks what is worth doing and checks each idea against your confidentiality requirements."),
+            ("Build", "We build the first piece with a small group, measure its accuracy on real questions, and train the team to use it."),
+        ],
+        "results": ["ai", "chatbot", "pb"],
+        "results_heading": "AI built where accuracy matters.",
+        "faq": [
+            ("How do you stop it inventing cases or citations?", "The assistants we build answer only from your own documents, link every answer to its source, and say so when they cannot find one. We measure accuracy on real questions before anyone relies on it, and a lawyer stays responsible for anything that goes to a client or a court."),
+            ("What about privilege and confidentiality?", "They shape the design from the first conversation: where data is stored and processed, which tools are allowed, and who can see which matters. We explain each choice in plain language so your firm can check it against its own obligations and your law society’s guidance."),
+            ("Do we need to replace our document or practice management system?", "No. We work with the systems you have, and connect to them where they allow it."),
+            ("Is this only for large firms?", "No. A small firm can start with one practice area and one task, such as precedent search or document summaries, and grow from there."),
+        ],
+        "contact_heading": "Where does your firm lose the most time?",
+        "contact_text": "Tell us about your practice and the work that eats the hours. We will tell you honestly whether AI can help.",
+    },
+    {
+        "path": "property-management/", "nav": "Property management", "sector": True,
+        "topic": "AI strategy: where to start",
+        "title": "AI & Data for Property Management Companies | AIDA Consulting",
+        "description": "AI and data help for Canadian property managers: maintenance requests sorted and routed, lease terms in one register, and owner reports that build themselves.",
+        "eyebrow": "Property management",
+        "h1": "Property management <em>with less time in the inbox.</em>",
+        "lede": "Maintenance requests, tenant questions, lease dates and owner reports arrive in different places and formats. We help property managers use AI to sort requests, pull key terms out of leases and build owner reports automatically, with your team in charge of every decision.",
+        "cta": "Start a conversation",
+        "points": ["Requests routed automatically", "Leases in one register", "Owner reports built for you", "You work with Atam directly"],
+        "pain_heading": "Every building makes paperwork. Most of it is the same paperwork.",
+        "pains": [
+            "Maintenance requests come in by email, phone, text and portal, and some get lost.",
+            "Nobody is sure which leases come up for renewal next quarter.",
+            "Month-end owner reports take days of copying between systems.",
+            "Tenants ask the same questions about parking, garbage day and move-out every week.",
+        ],
+        "offer_heading": "Where AI and better data help a property manager.",
+        "offers": [
+            ("chat", "Requests", "Maintenance requests sorted and routed", "Requests from every written channel read, sorted by urgency and trade, and routed to the right person, with possible emergencies flagged straight away.",
+             ["One queue across email, portal and forms", "Urgency and trade suggested for each request", "Staff confirm before a vendor is sent"]),
+            ("doc", "Leases", "Lease terms in one register", "Key dates, rent, increases and special terms read from your leases into a register you can sort and search, each entry linked to the page it came from.",
+             ["Renewal and expiry dates in one place", "Every entry linked to the lease page", "A person checks before it is relied on"], "let-ai-read-the-paperwork"),
+            ("chart", "Reporting", "Owner and portfolio reporting", "Rent roll, arrears, vacancies and maintenance spend by building, pulled from your systems and sent to owners on a schedule.",
+             ["Figures pulled automatically", "One agreed definition for each number", "Delivered on a schedule"], "weekly-report-that-builds-itself"),
+            ("people", "Answers", "Routine questions answered", "Questions about building rules, amenities and procedures answered from your own documents, with anything unusual passed to a person.",
+             ["Answers from your building documents", "The source attached to each answer", "Anything unusual handed to staff"], "chatbot-that-knows-your-business"),
+        ],
+        "example": {
+            "art": "data",
+            "heading": "Renewals you see coming, not ones you discover.",
+            "text": ILLUSTRATION,
+            "rows": [
+                ("Before", "Lease terms live in PDFs and scans across shared drives. Renewals and rent increases are tracked in a spreadsheet that is only as current as the last person who updated it."),
+                ("What we build", "A process that reads each lease, pulls the dates, rent and key terms into a register, and links every entry to the page it came from. Anything unclear goes to a person to confirm."),
+                ("After", "Upcoming renewals and increases appear in a monthly report, and anyone can check an entry against the lease in one click."),
+            ],
+            "links": [("let-ai-read-the-paperwork", "Read how AI reads paperwork"),
+                      ("weekly-report-that-builds-itself", "See how a report builds itself")],
+        },
+        "steps_heading": "Start with one building’s worth of paperwork.",
+        "steps": [
+            ("Talk", "A 30-minute call about your portfolio, your systems and where staff time goes."),
+            ("Assess", "A short assessment with a fixed scope and fee, quoted before we start: what is worth automating, and what your data allows."),
+            ("Build", "We build the first piece on a sample of your buildings, check it with your team, then roll it out."),
+        ],
+        "results": ["ai", "rules", "saved"],
+        "results_heading": "The same kind of work, done at scale.",
+        "faq": [
+            ("Will AI reply to tenants on its own?", "Only if you want it to, and only for routine questions whose answers are in your own documents. Anything involving money, repairs, disputes or a tenant’s rights goes to a person."),
+            ("Does it work with our property management software?", "Usually. We connect to the systems you already use where they allow it, and work from exports where they don’t. We check this in the first conversation."),
+            ("What about tenants’ personal information?", "We design around it. Where data is stored, who can see it, and which tools may process it are agreed before anything is built, and explained in plain language."),
+            ("We manage a small portfolio. Is it worth it?", "Often the best first project is small, such as one shared inbox or one owner report. The assessment tells you whether there is a real return. If there isn’t, we will say so."),
+        ],
+        "contact_heading": "Where does your team lose the most time?",
+        "contact_text": "Tell us about your portfolio and your busiest inbox. We will tell you honestly whether AI can help.",
+    },
+    {
+        "path": "immigration-consultants/", "nav": "Immigration consultants", "sector": True,
+        "topic": "AI strategy: where to start",
+        "title": "AI & Data for Immigration Consultants in Canada | AIDA Consulting",
+        "description": "AI and data help for Canadian immigration consulting practices: documents checked against your checklists, organized client files, and deadlines in one view.",
+        "eyebrow": "Immigration consultants",
+        "h1": "More time for clients, <em>less time on checklists.</em>",
+        "lede": "Every application is a stack of forms, documents and deadlines, and clients want to know where their file stands. We help immigration consulting practices use AI to check documents against your checklists, organize client files and keep deadlines visible, while every professional decision stays with you.",
+        "cta": "Start a conversation",
+        "points": ["Deadlines in one view", "Careful with sensitive data", "You make every decision", "You work with Atam directly"],
+        "pain_heading": "The paperwork grows with every file.",
+        "pains": [
+            "We check every client’s documents against the checklist by hand.",
+            "A missing translation or an expired document turns up the week before submission.",
+            "Half our emails are clients asking where their file is.",
+            "Program instructions change, and our internal notes don’t always keep up.",
+        ],
+        "offer_heading": "Where AI and better data help a practice.",
+        "offers": [
+            ("check", "Documents", "Documents checked against your checklists", "Uploaded documents read and compared with your checklist for each application type, with missing, expiring or unreadable items flagged for your team.",
+             ["Missing and expiring documents flagged", "Each finding linked to the document", "Your team confirms every finding"], "let-ai-read-the-paperwork"),
+            ("doc", "Intake", "Client intake into organized files", "Questionnaires and supporting documents read into a consistent client file, so details are typed once and checked once.",
+             ["Details captured once, in one place", "Differences between documents flagged", "A person reviews before anything is filed"]),
+            ("chart", "Tracking", "Deadlines and file status at a glance", "Every open file, its stage, its next deadline and what it is waiting on, in one view built from your case data.",
+             ["Upcoming deadlines across all files", "Files waiting on clients highlighted", "Updated automatically"], "weekly-report-that-builds-itself"),
+            ("chat", "Knowledge", "Answers from your own procedures", "Staff ask how the practice handles a situation and get the answer from your procedures and notes, with the source attached.",
+             ["Answers linked to the source", "Built on your documents, not the internet", "Updated as your notes change"], "chatbot-that-knows-your-business"),
+        ],
+        "example": {
+            "art": "plan",
+            "heading": "Gaps found at intake, not the week before submission.",
+            "text": ILLUSTRATION,
+            "rows": [
+                ("Before", "Staff compare each client’s documents with the checklist by hand, and gaps such as an expiring passport or a missing translation surface late."),
+                ("What we build", "A check that reads each uploaded document, matches it against the checklist for that application type, and lists what is missing, expiring or unclear. A person reviews every finding."),
+                ("After", "Clients hear what is missing early, in one message, and staff spend less time re-reading the same file."),
+            ],
+            "links": [("let-ai-read-the-paperwork", "Read how AI reads paperwork"),
+                      ("is-your-data-safe-with-ai", "Questions to ask about sensitive data")],
+        },
+        "steps_heading": "Start with one application type.",
+        "steps": [
+            ("Talk", "A 30-minute call about your practice, the applications you handle most and where the hours go."),
+            ("Assess", "A short assessment with a fixed scope and fee, quoted before we start: what is worth automating, and what your files allow."),
+            ("Build", "We build the first piece for one application type, test it on real files with your team, and train them to run it."),
+        ],
+        "results": ["ai", "pb", "rules"],
+        "results_heading": "Careful work with sensitive data.",
+        "faq": [
+            ("Will AI give immigration advice to our clients?", "No. The tools we build support your team: checking documents, organizing files and finding information. Advice and decisions stay with your licensed professionals."),
+            ("Our clients’ information is very sensitive. How is it protected?", "Passports, family details and financial records call for care. Where data is stored and processed, who can see it, and which tools are allowed are agreed before anything is built, and explained in plain language so you can check them against your own obligations."),
+            ("Does it work with our case management software?", "Usually. We connect to the systems you already use where they allow it, and work from exports where they don’t. We check this in the first conversation."),
+            ("We are a small practice. Is this worth it?", "Often the best first project is one application type you handle often. The assessment tells you whether there is a real return. If there isn’t, we will say so."),
+        ],
+        "contact_heading": "Where does your practice lose the most time?",
+        "contact_text": "Tell us about the files you handle and where the paperwork piles up. We will tell you honestly whether AI can help.",
+    },
+    {
+        "path": "clinics/", "nav": "Clinics", "sector": True,
+        "topic": "AI strategy: where to start",
+        "title": "AI & Data for Health Clinics in Canada | AIDA Consulting",
+        "description": "AI and data help for Canadian clinics: referrals and forms read for staff, reporting across providers and locations, and duplicate patient records found.",
+        "eyebrow": "Health clinics",
+        "h1": "More time for patients, <em>less for paperwork.</em>",
+        "lede": "Referrals, intake forms, insurance paperwork and reports across locations take hours away from care. We help clinics use AI and better data to sort incoming documents, answer routine staff questions and see how the clinic is running, with privacy designed in and every clinical decision left to clinicians.",
+        "cta": "Start a conversation",
+        "points": ["Documents sorted for staff", "Health privacy by design", "No clinical decisions by AI", "You work with Atam directly"],
+        "pain_heading": "The front desk is buried in paperwork.",
+        "pains": [
+            "Referrals still arrive by fax, and someone retypes them.",
+            "Intake forms come in on paper, as PDFs and by email.",
+            "We can’t easily see no-shows or bookings by provider and location.",
+            "The same patient is in our system twice, spelled two ways.",
+        ],
+        "offer_heading": "Where AI and better data help a clinic.",
+        "offers": [
+            ("doc", "Intake", "Referrals and forms read for staff", "Referrals, intake forms and insurance paperwork read and sorted, with the key details ready to enter and a staff member confirming each one.",
+             ["Key details pulled from each document", "Sorted by document type", "Staff confirm before anything is entered"], "let-ai-read-the-paperwork"),
+            ("chart", "Reporting", "Reporting across locations", "Bookings, no-shows, cancellations and revenue by provider and location, pulled from your systems and delivered on a schedule.",
+             ["One view across locations", "One agreed definition for each number", "Delivered on a schedule"], "weekly-report-that-builds-itself"),
+            ("check", "Clean data", "Duplicate patient records found", "Records for the same person with different spellings or details found and queued for staff to review and merge.",
+             ["Likely duplicates found", "Staff decide every merge", "Checks that keep new duplicates out"], "three-versions-of-every-customer"),
+            ("chat", "Knowledge", "Answers from your clinic’s own procedures", "Staff ask about policies, billing procedures and forms and get the answer from your own documents, with the source attached.",
+             ["Answers linked to the source", "Built on your documents, not the internet", "Access limited to the right people"], "chatbot-that-knows-your-business"),
+        ],
+        "example": {
+            "art": "assist",
+            "heading": "Referrals ready to confirm, not waiting to be retyped.",
+            "text": ILLUSTRATION,
+            "rows": [
+                ("Before", "Faxed and emailed referrals pile up. Staff read each one and retype the patient’s details and the reason for referral into the system."),
+                ("What we build", "A process that reads each incoming referral, pulls out the details staff need and puts them in a queue to confirm. Nothing reaches the patient record without a person checking it."),
+                ("After", "Staff confirm details instead of retyping them, and fewer referrals sit unread."),
+            ],
+            "links": [("let-ai-read-the-paperwork", "Read how AI reads paperwork"),
+                      ("is-your-data-safe-with-ai", "Questions to ask about sensitive data")],
+        },
+        "steps_heading": "Start with one stack of paperwork.",
+        "steps": [
+            ("Talk", "A 30-minute call about your clinic, your systems and where front-desk and admin time goes."),
+            ("Assess", "A short assessment with a fixed scope and fee, quoted before we start: what is worth automating, and what your systems allow."),
+            ("Build", "We build the first piece, test it with your staff on real paperwork, and train the team to run it."),
+        ],
+        "results": ["ai", "pb", "rules"],
+        "results_heading": "Careful work with sensitive data.",
+        "faq": [
+            ("Does the AI make clinical decisions?", "No. We build tools for administrative work: documents, reporting, scheduling data and staff questions. Clinical judgment stays with your clinicians."),
+            ("How is patient information protected?", "It is the starting point of the design. Where data is stored and processed, who can see it, and which tools may process it are agreed before anything is built and explained in plain language, so you can check them against your province’s health privacy rules and your own policies."),
+            ("Does it work with our EMR or practice management software?", "Usually. We connect where your system allows it and work from exports where it doesn’t. We check this in the first conversation."),
+            ("We are a single-location clinic. Is this for us?", "It can be. The best first project is often one stack of paperwork that takes hours every week. The assessment tells you whether there is a real return. If there isn’t, we will say so."),
+        ],
+        "contact_heading": "Where does your clinic lose the most time?",
+        "contact_text": "Tell us about your clinic and the paperwork that piles up. We will tell you honestly whether AI can help.",
+    },
+]
+PAGES += SECTORS
+
+
 # ------------------------------------------------- plain-text pages for AI agents
 # Every page also gets an index.md beside its index.html: the same content as
 # Markdown, generated from the same data. /llms.txt lists them all.
@@ -1294,7 +1755,7 @@ def md_page(path, body):
 - Send a message through the contact form: {SITE}/#contact
 - LinkedIn: {LINKEDIN}
 
-AIDA Consulting Solutions is an AI and data consultancy based in Ottawa, Ontario, Canada.
+AIDA Consulting Solutions is an AI and data consultancy based in Ottawa, Ontario, working with businesses in Ottawa, Toronto, Montreal and across Canada.
 
 ---
 
@@ -1310,13 +1771,15 @@ def home_md():
     services = "\n".join(f"- [{title}]({SITE}/{href}index.md): {text}" for kind, href, title, text, more in PILLARS)
     return md_page("", f"""# AIDA Consulting Solutions
 
-> AI and data consulting, based in Ottawa, Canada. You run the business. We handle the AI. {HOME_LEDE}
+> AI and data consulting. You run the business. We handle the AI. {HOME_LEDE}
 
 ## How we can help
 
 {services}
 
 More detail for particular readers: [small and medium businesses]({SITE}/small-business/index.md), [getting data ready for AI]({SITE}/ai-ready-data/index.md), [the public sector]({SITE}/public-sector/index.md).
+
+By industry: {", ".join(f"[{x['nav'].lower()}]({SITE}/{x['path']}index.md)" for x in SECTORS)}.
 
 ## Who you work with
 
@@ -1356,7 +1819,7 @@ def landing_md(p):
     if b:
         source = f" (Source: {b['src'][0]}, {b['src'][1]})" if b.get("src") else ""
         out.append(f"## {plain(b['heading'])}\n\n{plain(b['text'])}{source}\n\nRelated page: {SITE}/{b['href']}index.md")
-    out.append(f"## Results: {plain(p['results_heading'])}\n\nResults our founder, Atam Singh, has led or delivered.\n\n"
+    out.append(f"## Results: {plain(p['results_heading'])}\n\n{plain(results_intro(p))}\n\n"
                + "\n".join(f"- **{plain(R[k][0])}:** {plain(R[k][1])}" for k in p["results"]))
     out.append("## Questions people ask first\n\n" + "\n\n".join(f"### {plain(q)}\n\n{plain(a)}" for q, a in p["faq"]))
     return md_page(p["path"], "\n\n".join(out))
@@ -1386,10 +1849,12 @@ def privacy_md():
 
 
 def llms_txt():
-    pages = "\n".join(f"- [{plain(p['eyebrow'])}]({SITE}/{p['path']}index.md): {plain(p['description'])}" for p in PAGES)
+    pages = "\n".join(f"- [{plain(p['eyebrow'])}]({SITE}/{p['path']}index.md): {plain(p['description'])}"
+                      for p in PAGES if not p.get("sector"))
+    sectors = "\n".join(f"- [{plain(p['eyebrow'])}]({SITE}/{p['path']}index.md): {plain(p['description'])}" for p in SECTORS)
     return f"""# AIDA Consulting Solutions
 
-> AI and data consulting based in Ottawa, Canada, led by {AUTHOR}. The firm finds where AI will pay off for an organization, builds AI assistants and agents, and fixes the data they depend on.
+> AI and data consulting based in Ottawa, working with businesses in Ottawa, Toronto, Montreal and across Canada, led by {AUTHOR}. The firm finds where AI will pay off for an organization, builds AI assistants and agents, and fixes the data they depend on.
 
 Each link below is the plain-text (Markdown) version of a page on {SITE}. It carries the same content as the page people see. To contact the firm, book a 30-minute call at {BOOKING_URL} or use the form at {SITE}/#contact
 
@@ -1400,6 +1865,10 @@ Each link below is the plain-text (Markdown) version of a page on {SITE}. It car
 ## Services
 
 {pages}
+
+## Industries
+
+{sectors}
 
 ## Blog
 
@@ -1412,44 +1881,39 @@ Each link below is the plain-text (Markdown) version of a page on {SITE}. It car
 
 
 def main():
-    (ROOT / "index.html").write_text(home(), encoding="utf-8")
-    (ROOT / "index.md").write_text(home_md(), encoding="utf-8")
-    urls = [f"{SITE}/"]
-    for p in PAGES:
-        out = ROOT / p["path"]
+    pages = []  # (path, date) for the sitemap
+
+    def write(path, page_html, md, seed=None):
+        out = ROOT / path
         out.mkdir(exist_ok=True)
-        (out / "index.html").write_text(landing(p), encoding="utf-8")
-        (out / "index.md").write_text(landing_md(p), encoding="utf-8")
-        urls.append(f"{SITE}/{p['path']}")
-    (ROOT / "privacy").mkdir(exist_ok=True)
-    (ROOT / "privacy/index.html").write_text(privacy_page(), encoding="utf-8")
-    (ROOT / "privacy/index.md").write_text(privacy_md(), encoding="utf-8")
-    urls.append(f"{SITE}/privacy/")
+        (out / "index.html").write_text(page_html, encoding="utf-8")
+        (out / "index.md").write_text(md, encoding="utf-8")
+        pages.append((path, lastmod(path, main_content(page_html), seed)))
+
+    write("", home(), home_md())
+    for p in PAGES:
+        write(p["path"], landing(p), landing_md(p))
+    write("privacy/", privacy_page(), privacy_md(), PRIVACY_DATE)
     posts = available_posts()
     for post in posts:
         assert post["tag"] in CATEGORIES, f"{post['slug']}: tag must be one of {CATEGORIES}"
     missing = [p["slug"] for p in POSTS if p not in posts]
     if posts:
-        (ROOT / "blog").mkdir(exist_ok=True)
-        (ROOT / "blog/index.html").write_text(blog_index(), encoding="utf-8")
-        (ROOT / "blog/index.md").write_text(blog_index_md(), encoding="utf-8")
-        urls.append(f"{SITE}/blog/")
+        write("blog/", blog_index(), blog_index_md(), posts[0]["date"])
         for post in posts:
-            out = ROOT / "blog" / post["slug"]
-            out.mkdir(exist_ok=True)
-            (out / "index.html").write_text(post_page(post), encoding="utf-8")
-            (out / "index.md").write_text(post_md(post), encoding="utf-8")
-            urls.append(f"{SITE}/blog/{post['slug']}/")
+            write(f"blog/{post['slug']}/", post_page(post), post_md(post), post["date"])
             todo = post_body(post).count('class="todo"')
             if todo:
                 print(f"  note: {post['slug']} has {todo} highlighted passage(s) for Atam to vet")
     for slug in missing:
         print(f"  note: posts/{slug}.html not found, post skipped")
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-               + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+               + "".join(f"  <url><loc>{SITE}/{path}</loc><lastmod>{date}</lastmod></url>\n" for path, date in pages)
+               + "</urlset>\n")
     (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (ROOT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
-    print(f"Built {len(urls)} pages")
+    LASTMOD_FILE.write_text(json.dumps({k: LASTMOD[k] for k in sorted(_seen)}, indent=1) + "\n", encoding="utf-8")
+    print(f"Built {len(pages)} pages")
 
 
 if __name__ == "__main__":

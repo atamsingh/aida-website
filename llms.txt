@@ -1,6 +1,6 @@
 # AIDA Consulting Solutions
 
-> AI and data consulting based in Ottawa, Canada, led by Atam Singh. The firm finds where AI will pay off for an organization, builds AI assistants and agents, and fixes the data they depend on.
+> AI and data consulting based in Ottawa, working with businesses in Ottawa, Toronto, Montreal and across Canada, led by Atam Singh. The firm finds where AI will pay off for an organization, builds AI assistants and agents, and fixes the data they depend on.
 
 Each link below is the plain-text (Markdown) version of a page on https://www.aidaconsulting.ca. It carries the same content as the page people see. To contact the firm, book a 30-minute call at https://calendly.com/atamsingh-aidaconsulting/30min or use the form at https://www.aidaconsulting.ca/#contact
 
@@ -11,11 +11,19 @@ Each link below is the plain-text (Markdown) version of a page on https://www.ai
 ## Services
 
 - [AI for small and medium businesses](https://www.aidaconsulting.ca/small-business/index.md): You run the business, we handle the AI. Practical AI for small and medium-sized Canadian businesses: fixed scope, fixed fee, and no AI team required.
-- [AI consulting · Ottawa & across Canada](https://www.aidaconsulting.ca/ai-consulting/index.md): AI consulting for Canadian organizations. Find the AI use cases that will pay off, prove them with a pilot, and take them to production, with your data ready to support them.
+- [AI consulting · Ottawa, Toronto, Montreal & across Canada](https://www.aidaconsulting.ca/ai-consulting/index.md): AI consultants for organizations in Ottawa, Toronto, Montreal and across Canada. Find the AI use cases that pay off, pilot them, and take them to production.
 - [AI agents, assistants & RAG](https://www.aidaconsulting.ca/ai-agents/index.md): Custom AI agents, assistants and RAG systems grounded in your own data, built with the evaluation and guardrails needed for production. Based in Ottawa, serving Canada.
 - [Data engineering consulting](https://www.aidaconsulting.ca/data-engineering/index.md): Senior data engineering consulting in Ottawa, serving Canada. Pipeline build and rescue, warehouse modelling in dbt, cloud migration and cost reduction, testing and CI/CD.
 - [Data engineering & data quality](https://www.aidaconsulting.ca/ai-ready-data/index.md): Get your data ready for AI. Data engineering and data quality consulting: reliable pipelines, clean warehouse models and automated quality checks. Ottawa, serving Canada.
 - [Public sector · Ottawa](https://www.aidaconsulting.ca/public-sector/index.md): Ottawa-based data and AI consulting for the public sector, with experience at IRCC and EDC: data quality assessment, information architecture, responsible AI pilots and knowledge transfer.
+
+## Industries
+
+- [Accounting firms](https://www.aidaconsulting.ca/accounting-firms/index.md): AI and data help for Canadian accounting firms: client documents read and sorted, answers from your own procedures, and reporting that builds itself.
+- [Law firms](https://www.aidaconsulting.ca/law-firms/index.md): AI and data help for Canadian law firms: search your own precedents with sources, summarize long documents for review, and keep client and party data clean.
+- [Property management](https://www.aidaconsulting.ca/property-management/index.md): AI and data help for Canadian property managers: maintenance requests sorted and routed, lease terms in one register, and owner reports that build themselves.
+- [Immigration consultants](https://www.aidaconsulting.ca/immigration-consultants/index.md): AI and data help for Canadian immigration consulting practices: documents checked against your checklists, organized client files, and deadlines in one view.
+- [Health clinics](https://www.aidaconsulting.ca/clinics/index.md): AI and data help for Canadian clinics: referrals and forms read for staff, reporting across providers and locations, and duplicate patient records found.
 
 ## Blog
 

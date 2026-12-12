@@ -18,7 +18,7 @@
 - Send a message through the contact form: https://www.aidaconsulting.ca/#contact
 - LinkedIn: https://www.linkedin.com/in/atamsingh
 
-AIDA Consulting Solutions is an AI and data consultancy based in Ottawa, Ontario, Canada.
+AIDA Consulting Solutions is an AI and data consultancy based in Ottawa, Ontario, working with businesses in Ottawa, Toronto, Montreal and across Canada.
 
 ---
 
