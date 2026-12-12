@@ -289,7 +289,9 @@ def layout(path, title, description, body, base, extra_head=""):
   <link rel="apple-touch-icon" href="{base}assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="{base}styles.css?v={version("styles.css")}">
 {google_tag()}{extra_head}</head>
 <body>
@@ -714,12 +716,20 @@ def steps(items):
     return "\n".join(f"          <li>\n            <h3>{t}</h3>\n            <p>{p}</p>\n          </li>" for t, p in items)
 
 
+def logo_size(name):
+    """Intrinsic width and height of a logo SVG, from its viewBox, so the browser
+    can reserve space before it loads. CSS still sets the displayed height."""
+    box = re.search(r'viewBox="([^"]+)"', (ROOT / "assets" / "logos" / name).read_text()).group(1).split()
+    return round(float(box[2])), round(float(box[3]))
+
+
 def experience(base=""):
     items = []
     for name, logo, title in EXPERIENCE:
         if logo:
             cls = logo.split(".")[0]
-            items.append(f'<li><img class="exp-logo exp-{cls}" src="{base}assets/logos/{logo}" alt="{title}" title="{title}"></li>')
+            w, h = logo_size(logo)
+            items.append(f'<li><img class="exp-logo exp-{cls}" src="{base}assets/logos/{logo}" width="{w}" height="{h}" alt="{title}" title="{title}"></li>')
         else:
             items.append(f'<li class="exp-text" title="{title}">{name}</li>')
     return f"""      <div class="wrap exp">
