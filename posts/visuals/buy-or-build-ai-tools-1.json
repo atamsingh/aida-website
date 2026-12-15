@@ -1,0 +1,13 @@
+{
+  "type": "diagram",
+  "title": "Deciding whether to buy, connect or build an AI tool",
+  "alt": "Five steps in order: name the task, try a tool you already own on real work, find the gaps, name an owner, then choose to buy, connect or build based on which gaps remain.",
+  "caption": "Building only makes sense once a real trial shows gaps a bought tool cannot close, and someone is ready to own the result.",
+  "steps": [
+    {"label": "Name the task", "note": "One sentence a staff member would recognize"},
+    {"label": "Try what you own", "note": "A tool you already pay for, on real work", "person": true},
+    {"label": "Find the gaps", "note": "Your knowledge, your systems, or control of mistakes", "person": true},
+    {"label": "Name an owner", "note": "Someone who keeps it current and checks answers", "person": true},
+    {"label": "Buy, connect or build", "note": "Pick the option that closes the gaps"}
+  ]
+}

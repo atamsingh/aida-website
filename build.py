@@ -335,6 +335,10 @@ AUTHOR = "Atam Singh"
 # Every post's "tag" must be one of these; they are the filter buttons on /blog/.
 CATEGORIES = ["Getting started", "AI agents and assistants", "Data foundations", "Cost and payoff", "Privacy and risk", "News"]
 POSTS = [
+    {"slug": "buy-or-build-ai-tools", "tag": "Getting started", "featured": True, "date": "2026-12-15",
+     "title": "Buy an AI tool or build your own? A decision guide for owners",
+     "summary": "Most businesses should buy their first AI tool. When building pays off, the questions that decide it, and the costs people forget.",
+     "description": "Buy an AI tool or build your own? When buying is right, when building pays off, the questions that decide it, and the ongoing costs of each path."},
     {"slug": "what-ai-ready-data-means", "tag": "Data foundations", "featured": True, "date": "2026-12-10",
      "title": "What AI-ready data means for a 30-person company",
      "summary": "You do not need all your data ready for AI, only the data behind one task. Four steps, in order, and how to keep it ready.",
@@ -347,7 +351,7 @@ POSTS = [
      "title": "Small businesses are using AI, but only at the edges",
      "summary": "A new CFIB survey finds 21% of small businesses use AI, but only 1% use it across most of their operations.",
      "description": "CFIB's November 2026 survey shows AI use is spreading but shallow. What it takes to move AI from one-off tasks into the work your business relies on."},
-    {"slug": "chatbot-that-knows-your-business", "tag": "AI agents and assistants", "featured": True, "date": "2026-11-25",
+    {"slug": "chatbot-that-knows-your-business", "tag": "AI agents and assistants", "featured": False, "date": "2026-11-25",
      "title": "A chatbot that actually knows your business",
      "summary": "How an AI assistant can answer from your own documents and show its sources, and what has to be true for it to work.",
      "description": "Generic chatbots know the internet, not your business. How an assistant can answer from your own documents, what makes it work, and when to skip it."},

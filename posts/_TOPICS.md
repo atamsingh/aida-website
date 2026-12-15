@@ -2,7 +2,7 @@
 
 ## Backlog (evergreen; use the next unused one when no news is worth a post)
 - [x] Let AI read the paperwork: invoices, forms and long documents, and where a person still needs to check (AI agents and assistants)
-- [ ] Buy an AI tool or build your own? A decision guide for owners (Getting started)
+- [x] Buy an AI tool or build your own? A decision guide for owners (Getting started)
 - [ ] What drives the cost of an AI project, without quoting prices (Cost and payoff)
 - [ ] How to tell if an AI answer is right: testing and human review explained simply (AI agents and assistants)
 - [ ] What an AI assessment actually produces, and how to use it (Getting started)
@@ -24,3 +24,4 @@
 - 2026-12-03, using-ai-only-at-the-edges, Small businesses are using AI, but only at the edges (News; CFIB: https://www.cfib-fcei.ca/en/research-economic-analysis/new-phase-of-exploration-ai-usage-and-workforce-impact-in-small-businesses)
 - 2026-12-07, let-ai-read-the-paperwork, Let AI read the paperwork, and decide where a person checks (backlog topic; no external sources)
 - 2026-12-10, what-ai-ready-data-means, What AI-ready data means for a 30-person company (backlog topic; Statistics Canada: https://www150.statcan.gc.ca/n1/daily-quotidien/260831/dq260831a-eng.htm; first post with a chart and a diagram)
+- 2026-12-15, buy-or-build-ai-tools, Buy an AI tool or build your own? A decision guide for owners (backlog topic; no external sources; one diagram)
