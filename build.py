@@ -335,6 +335,10 @@ AUTHOR = "Atam Singh"
 # Every post's "tag" must be one of these; they are the filter buttons on /blog/.
 CATEGORIES = ["Getting started", "AI agents and assistants", "Data foundations", "Cost and payoff", "Privacy and risk", "News"]
 POSTS = [
+    {"slug": "what-drives-ai-project-cost", "tag": "Cost and payoff", "featured": True, "date": "2026-12-21",
+     "title": "What drives the cost of an AI project",
+     "summary": "The AI model is rarely the expensive part. Four things move the price of an AI project, and how to shrink each before you ask.",
+     "description": "What drives the cost of an AI project: the state of your data, the systems it touches, how much checking it needs, and running costs after launch."},
     {"slug": "buy-or-build-ai-tools", "tag": "Getting started", "featured": True, "date": "2026-12-15",
      "title": "Buy an AI tool or build your own? A decision guide for owners",
      "summary": "Most businesses should buy their first AI tool. When building pays off, the questions that decide it, and the costs people forget.",
@@ -347,7 +351,7 @@ POSTS = [
      "title": "Let AI read the paperwork, and decide where a person checks",
      "summary": "AI can now read invoices, forms and long documents. The value comes from deciding which details a person still checks.",
      "description": "How AI can read invoices, forms and long documents for you, where a person still needs to check, and simple rules that catch most errors."},
-    {"slug": "using-ai-only-at-the-edges", "tag": "News", "featured": True, "date": "2026-12-03",
+    {"slug": "using-ai-only-at-the-edges", "tag": "News", "featured": False, "date": "2026-12-03",
      "title": "Small businesses are using AI, but only at the edges",
      "summary": "A new CFIB survey finds 21% of small businesses use AI, but only 1% use it across most of their operations.",
      "description": "CFIB's November 2026 survey shows AI use is spreading but shallow. What it takes to move AI from one-off tasks into the work your business relies on."},

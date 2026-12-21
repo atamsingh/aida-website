@@ -1,0 +1,13 @@
+{
+  "type": "diagram",
+  "title": "Five decisions that shrink an AI project before you ask for a quote",
+  "alt": "Five steps in order: pick one task, gather its information in one place, choose whether the tool suggests or acts, name the person who checks and owns it, then ask for a quote.",
+  "caption": "Each decision removes guesswork from the estimate. The quote comes last, once the scope is something a person could describe in a sentence.",
+  "steps": [
+    {"label": "Pick one task", "note": "One sentence that names the input and the output", "person": true},
+    {"label": "Gather the information", "note": "Current versions, in one place, with an owner", "person": true},
+    {"label": "Suggest or act", "note": "Decide what the tool may do on its own", "person": true},
+    {"label": "Name the checker", "note": "Someone who reviews answers and owns the tool", "person": true},
+    {"label": "Ask for a quote", "note": "Build, running cost and data assumptions, separately"}
+  ]
+}

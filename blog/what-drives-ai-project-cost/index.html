@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What drives the cost of an AI project | AIDA Consulting</title>
+  <meta name="description" content="What drives the cost of an AI project: the state of your data, the systems it touches, how much checking it needs, and running costs after launch.">
+  <link rel="canonical" href="https://www.aidaconsulting.ca/blog/what-drives-ai-project-cost/">
+  <link rel="alternate" type="text/markdown" href="https://www.aidaconsulting.ca/blog/what-drives-ai-project-cost/index.md" title="Plain-text version of this page, for AI agents">
+  <meta name="theme-color" content="#2a3060">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.aidaconsulting.ca/blog/what-drives-ai-project-cost/">
+  <meta property="og:title" content="What drives the cost of an AI project | AIDA Consulting">
+  <meta property="og:description" content="What drives the cost of an AI project: the state of your data, the systems it touches, how much checking it needs, and running costs after launch.">
+  <meta property="og:image" content="https://www.aidaconsulting.ca/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=261e4b75">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WK8PRBZP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "BlogPosting", "headline": "What drives the cost of an AI project", "datePublished": "2026-12-21",
+    "author": { "@type": "Person", "name": "Atam Singh", "url": "https://www.linkedin.com/in/atamsingh" },
+    "publisher": { "@type": "Organization", "name": "AIDA Consulting Solutions" },
+    "mainEntityOfPage": "https://www.aidaconsulting.ca/blog/what-drives-ai-project-cost/" }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "AIDA Consulting Solutions",
+    "url": "https://www.aidaconsulting.ca/",
+    "description": "AI and data consulting: AI strategy, AI agents and assistants, data engineering and data quality.",
+    "founder": { "@type": "Person", "name": "Atam Singh", "sameAs": "https://www.linkedin.com/in/atamsingh" },
+    "areaServed": "CA",
+    "address": { "@type": "PostalAddress", "addressLocality": "Ottawa", "addressRegion": "ON", "addressCountry": "CA" },
+    "knowsAbout": ["Artificial intelligence consulting", "Generative AI", "AI agents", "Retrieval-augmented generation", "Data engineering", "Data quality", "Data governance"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="AIDA Consulting Solutions, home">
+        <svg class="brand-mark" viewBox="-2 -3 100 89" aria-hidden="true"><defs><clipPath id="lm"><path d="M50 0 100 83H0z"/></clipPath></defs><path d="M50 0 100 83H0z" fill="var(--logo-navy)"/><path d="M26.9 38.3 53.2 83H0z" fill="var(--logo-light)"/><path d="M14.8 58.5 29.8 83H0z" fill="var(--logo-blue)"/><g stroke="var(--logo-navy)" fill="var(--logo-navy)"><path d="M40 40H56L80 24M50 46H66L86 33M62 51H72L87 41M46 62H64L80 51H92M59 69H70L84 59" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="40" r="2.7"/><circle cx="80" cy="24" r="2.7"/><circle cx="50" cy="46" r="2.7"/><circle cx="86" cy="33" r="2.7"/><circle cx="62" cy="51" r="2.7"/><circle cx="87" cy="41" r="2.7"/><circle cx="46" cy="62" r="2.7"/><circle cx="92" cy="51" r="2.7"/><circle cx="59" cy="69" r="2.7"/><circle cx="84" cy="59" r="2.7"/></g><g stroke="var(--bg)" fill="var(--bg)" clip-path="url(#lm)"><path d="M40 40H56L80 24M50 46H66L86 33M62 51H72L87 41M46 62H64L80 51H92M59 69H70L84 59" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="40" r="2.7"/><circle cx="80" cy="24" r="2.7"/><circle cx="50" cy="46" r="2.7"/><circle cx="86" cy="33" r="2.7"/><circle cx="62" cy="51" r="2.7"/><circle cx="87" cy="41" r="2.7"/><circle cx="46" cy="62" r="2.7"/><circle cx="92" cy="51" r="2.7"/><circle cx="59" cy="69" r="2.7"/><circle cx="84" cy="59" r="2.7"/></g></svg>
+        <span>AIDA <span class="brand-sub">Consulting Solutions</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="../../small-business/">Small business</a>
+        <a href="../../ai-consulting/">AI consulting</a>
+        <a href="../../ai-agents/">AI agents</a>
+        <a href="../../data-engineering/">Data engineering</a>
+        <a href="../../blog/" aria-current="page">Blog</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile">
+        <a href="../../small-business/">Small business</a>
+        <a href="../../ai-consulting/">AI consulting</a>
+        <a href="../../ai-agents/">AI agents</a>
+        <a href="../../data-engineering/">Data engineering</a>
+        <a href="../../blog/" aria-current="page">Blog</a>
+          <a href="../../#about">About</a>
+        </nav>
+      </details>
+      <a class="btn btn-small" href="#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post">
+      <header class="post-header">
+        <div class="wrap post-wrap">
+          <p class="eyebrow"><a href="../">Blog</a></p>
+          <h1>What drives the cost of an AI project</h1>
+          <p class="post-meta">By <a href="../../#about">Atam Singh</a> · December 21, 2026 · 5 min read</p>
+        </div>
+      </header>
+      <div class="wrap post-wrap post-body">
+<p class="lead">The AI model is rarely the expensive part of an AI project. The cost comes from the state of your information, the number of systems involved, how much checking the answers need, and who keeps it all running afterwards.</p>
+
+<h2>Why two quotes for the same idea look so different</h2>
+<p>Ask two firms to price “an assistant that answers customer questions” and the numbers can be far apart. Usually neither is wrong. They have made different assumptions about what sits underneath the idea: where the answers come from, what the assistant is allowed to do, and what happens when it is unsure.</p>
+<p>I am not going to quote prices here, because a price without a scope tells you nothing. What I can do is show you what moves the number, so you can read a quote properly and shrink it before you ask for one.</p>
+
+<h2>The state of your information</h2>
+<p>This is the largest driver, and the one most often left out of a first estimate. An AI tool answers from whatever it is given. If your price list lives in four spreadsheets, your policies in old email threads and your customer records in two systems that disagree, somebody has to sort that out before the tool can be trusted.</p>
+<p>That work is ordinary and unglamorous: finding the current version, removing duplicates, agreeing on what a term such as “active customer” means. On one project I built a data quality framework with more than 200 automated rules across more than 30 datasets, and its whole purpose was to catch problems in the information before anyone relied on it. I wrote about the smaller-scale version of this in <a href="../what-ai-ready-data-means/">what AI-ready data means for a 30-person company</a>.</p>
+<p>The good news is that this cost is the one you control most. Information that is already in one place, current and owned by a named person makes every later step cheaper.</p>
+
+<h2>How many systems it has to touch</h2>
+<p>A tool that reads a folder of documents and answers questions is one thing. A tool that reads an email, looks up a price in your accounting package, checks stock in another system and writes a draft quote into your CRM is something else. Each connection has to be built, secured, tested and kept working when the software on the other end changes.</p>
+<p>Reading is also cheaper than acting. A tool that only suggests is simpler to build and safer to run than one that sends the email, updates the record or issues the credit. Each action it can take on its own needs rules about when it may do so and a record of what it did.</p>
+
+<h2>How wrong it is allowed to be</h2>
+<p>A tool that drafts internal meeting summaries can be wrong now and then, and someone will notice and fix it. A tool whose answers reach customers, or affect money or safety, cannot. The closer you need to get to “always right”, the more of the budget goes to checking, not to the AI itself.</p>
+<p>Checking takes several forms: fixed rules, a set of test questions with known answers, a second AI model that grades the first, and a person who reviews the cases that matter. I led the build of AI software that interprets lab results for practitioners, and human review and automated grading of answers were built into that system. A quote that includes this work will look higher than one that leaves it out. It is also the one more likely to describe a tool you can rely on.</p>
+
+<h2>What it costs after launch</h2>
+<p>The build is a one-time cost. Running the tool is not. There are usage charges from the AI model provider, which grow with how much the tool is used and how much text it reads each time. There is hosting. And there is the time of whoever owns it: keeping its information current, watching the quality of answers, and adjusting it when the underlying models change.</p>
+<p>These costs can drift upward without anyone deciding they should. On one project I automated the auditing of cloud spending, and it produced substantial savings. Ask for an estimate of monthly running costs alongside the build cost, and ask what would make it rise.</p>
+
+<h2>How to make the number smaller before you ask</h2>
+<p>Most of the cost drivers above can be reduced by decisions you make before a single line of software is written.</p>
+
+<figure class="viz viz-diagram">
+      <p class="viz-title">Five decisions that shrink an AI project before you ask for a quote</p>
+      <ol class="viz-steps" aria-label="Five steps in order: pick one task, gather its information in one place, choose whether the tool suggests or acts, name the person who checks and owns it, then ask for a quote." style="--n:5">
+        <li class="viz-step viz-person"><span class="viz-badge">A person</span><span class="viz-num">1</span><strong>Pick one task</strong><span class="viz-note">One sentence that names the input and the output</span></li>
+        <li class="viz-step viz-person"><span class="viz-badge">A person</span><span class="viz-num">2</span><strong>Gather the information</strong><span class="viz-note">Current versions, in one place, with an owner</span></li>
+        <li class="viz-step viz-person"><span class="viz-badge">A person</span><span class="viz-num">3</span><strong>Suggest or act</strong><span class="viz-note">Decide what the tool may do on its own</span></li>
+        <li class="viz-step viz-person"><span class="viz-badge">A person</span><span class="viz-num">4</span><strong>Name the checker</strong><span class="viz-note">Someone who reviews answers and owns the tool</span></li>
+        <li class="viz-step"><span class="viz-num">5</span><strong>Ask for a quote</strong><span class="viz-note">Build, running cost and data assumptions, separately</span></li>
+      </ol>
+      <figcaption>Each decision removes guesswork from the estimate. The quote comes last, once the scope is something a person could describe in a sentence.</figcaption>
+    </figure>
+
+<p>Start with one task, written as one sentence. “Draft replies to warranty questions using our warranty policy” can be priced. “Use AI in customer service” cannot. Then gather the information that task needs and put it in one place. Decide whether the tool will suggest or act, and name the person who will check its work and own it afterwards. Only then ask for a quote.</p>
+<p>A narrow first project is not a lesser one. It gives you a working tool, real evidence about what helps, and a much better basis for pricing the next step. Sometimes it also shows that a tool you already pay for covers the task, which I covered in <a href="../buy-or-build-ai-tools/">buy an AI tool or build your own?</a></p>
+<p>This is also why our own work begins with a conversation and then a short assessment with a fixed scope, where the fee is quoted before work starts. The <a href="../../ai-consulting/">AI consulting</a> page describes how that works.</p>
+
+<h2>What to do this week</h2>
+<ol>
+<li>Write the task you want help with as one sentence that names the input and the output.</li>
+<li>List where the information for that task lives today, and mark which copy is the current one.</li>
+<li>Count the systems the tool would need to read from and write to. Cross off any that are not essential for a first version.</li>
+<li>Decide what happens when the tool is wrong: who would notice, and what it would cost you.</li>
+<li>When you ask for a quote, ask for three things separately: the build, the monthly running cost, and what is assumed about your data.</li>
+</ol>
+      </div>
+      <div class="wrap post-wrap">
+        <aside class="post-author">
+          <div class="avatar" aria-hidden="true">AS</div>
+          <p><strong>Atam Singh</strong> is the founder of AIDA Consulting Solutions. He has spent more than 10 years building data and AI systems, at Stripe, Shopify and Fullscript and in the federal public sector.</p>
+        </aside>
+      </div>
+    </article>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <p class="eyebrow">Keep reading</p>
+        <div class="post-cards">
+          <a class="post-card" href="../../blog/buy-or-build-ai-tools/" data-tag="Getting started" data-text="buy an ai tool or build your own? a decision guide for owners most businesses should buy their first ai tool. when building pays off, the questions that decide it, and the costs people forget. getting started">
+            <span class="post-card-meta">Getting started · Dec 15, 2026</span>
+            <strong>Buy an AI tool or build your own? A decision guide for owners</strong>
+            <span class="post-card-summary">Most businesses should buy their first AI tool. When building pays off, the questions that decide it, and the costs people forget.</span>
+            <span class="post-card-more">Read the post</span>
+          </a>
+          <a class="post-card" href="../../blog/what-ai-ready-data-means/" data-tag="Data foundations" data-text="what ai-ready data means for a 30-person company you do not need all your data ready for ai, only the data behind one task. four steps, in order, and how to keep it ready. data foundations">
+            <span class="post-card-meta">Data foundations · Dec 10, 2026</span>
+            <strong>What AI-ready data means for a 30-person company</strong>
+            <span class="post-card-summary">You do not need all your data ready for AI, only the data behind one task. Four steps, in order, and how to keep it ready.</span>
+            <span class="post-card-more">Read the post</span>
+          </a>
+          <a class="post-card" href="../../blog/let-ai-read-the-paperwork/" data-tag="AI agents and assistants" data-text="let ai read the paperwork, and decide where a person checks ai can now read invoices, forms and long documents. the value comes from deciding which details a person still checks. ai agents and assistants">
+            <span class="post-card-meta">AI agents and assistants · Dec 7, 2026</span>
+            <strong>Let AI read the paperwork, and decide where a person checks</strong>
+            <span class="post-card-summary">AI can now read invoices, forms and long documents. The value comes from deciding which details a person still checks.</span>
+            <span class="post-card-more">Read the post</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">Get in touch</p>
+          <h2>Want to talk through how this applies to you?</h2>
+          <p>Tell us what you do and where the time goes. We will tell you honestly whether we can help.</p>
+          <ol class="next">
+            <li><span>1</span>You tell us about your challenge</li>
+            <li><span>2</span>We talk it through together</li>
+            <li><span>3</span>You get a proposed plan and scope</li>
+          </ol>
+          <p class="contact-book"><a class="btn btn-accent js-booking" data-conv="" href="https://calendly.com/atamsingh-aidaconsulting/30min" target="_blank" rel="noopener">Book a 30-minute call</a><span>or send a message with the form</span></p>
+          <p class="contact-alt">Prefer LinkedIn? <a href="https://www.linkedin.com/in/atamsingh" target="_blank" rel="noopener">Message Atam directly</a>.</p>
+        </div>
+
+        <div class="form-card">
+          <form class="contact-form" action="https://api.web3forms.com/submit" method="post" data-page="Blog: What drives the cost of an AI project" data-backup="https://docs.google.com/forms/d/e/1FAIpQLSd4dWFzGbmAxxguMpqVNaVb6ff8SF5sv4adQ7LhOCOJPltsIQ/formResponse" data-conv=""
+                data-name="entry.2005620554" data-email="entry.1045781291" data-phone="entry.1166974658" data-comments="entry.839337160">
+            <input type="hidden" name="access_key" value="3863af07-c2ec-4dc7-83ae-d8c8f4347ba2">
+            <input type="hidden" name="from_name" value="AIDA Consulting website">
+            <input type="hidden" name="subject" value="New enquiry from the website">
+            <div class="field-row">
+              <label>Name
+                <input type="text" name="name" autocomplete="name" required>
+              </label>
+              <label>Work email
+                <input type="email" name="email" autocomplete="email" required>
+              </label>
+            </div>
+            <div class="field-row">
+              <label><span>Organization <span class="optional">optional</span></span>
+                <input type="text" name="company" autocomplete="organization">
+              </label>
+              <label><span>Phone <span class="optional">optional</span></span>
+                <input type="tel" name="phone" autocomplete="tel">
+              </label>
+            </div>
+            <label>What do you need help with?
+              <select name="topic" required>
+                <option value="" selected disabled>Choose one</option>
+                <option>AI strategy: where to start</option>
+                <option>AI agents and assistants</option>
+                <option>Data engineering and pipelines</option>
+                <option>Data quality and governance</option>
+                <option>Public-sector project</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <label>Tell us a little about it
+              <textarea name="message" rows="5" required placeholder="What are you trying to achieve, and what is getting in the way?"></textarea>
+            </label>
+            <label class="hp" aria-hidden="true">Leave this field empty
+              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+            </label>
+            <button class="btn btn-accent" type="submit">Send message</button>
+            <p class="form-note">We only use your details to reply to you. <a href="../../privacy/">Privacy</a></p>
+            <p class="form-error" role="alert" hidden>Something went wrong sending your message. Please try again, or <a href="https://www.linkedin.com/in/atamsingh" target="_blank" rel="noopener">message us on LinkedIn</a>.</p>
+          </form>
+          <div class="form-done" role="status" tabindex="-1" hidden>
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="20"/><path d="M15 24l6 6 12-13"/></svg>
+            <h3>Thanks, your message is on its way.</h3>
+            <p>We will read it and reply by email.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> AIDA Consulting Solutions · Ottawa, Canada</p>
+      <nav aria-label="Footer">
+        <a href="../../small-business/">Small business</a>
+        <a href="../../ai-consulting/">AI consulting</a>
+        <a href="../../ai-agents/">AI agents</a>
+        <a href="../../data-engineering/">Data engineering</a>
+        <a href="../../ai-ready-data/">AI-ready data</a>
+        <a href="../../blog/" aria-current="page">Blog</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../#about">About</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="reader" role="group" aria-label="Who this page is shown for">
+    <a class="reader-opt is-on" href="#main" data-view="human" aria-current="true">Human</a>
+    <a class="reader-opt" href="index.md" data-view="machine" type="text/markdown" title="See the plain-text version of this page that AI agents read">Machine</a>
+  </div>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="../../assets/contact.js?v=a2705502" defer></script>
+  <script src="../../assets/reader.js?v=2847cdee" defer></script>
+</body>
+</html>

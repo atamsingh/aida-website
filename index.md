@@ -20,10 +20,10 @@ Atam Singh, Principal Engineer and Founder. In his words:
 
 ## From the blog
 
+- [What drives the cost of an AI project](https://www.aidaconsulting.ca/blog/what-drives-ai-project-cost/index.md): The AI model is rarely the expensive part. Four things move the price of an AI project, and how to shrink each before you ask.
 - [Buy an AI tool or build your own? A decision guide for owners](https://www.aidaconsulting.ca/blog/buy-or-build-ai-tools/index.md): Most businesses should buy their first AI tool. When building pays off, the questions that decide it, and the costs people forget.
 - [What AI-ready data means for a 30-person company](https://www.aidaconsulting.ca/blog/what-ai-ready-data-means/index.md): You do not need all your data ready for AI, only the data behind one task. Four steps, in order, and how to keep it ready.
 - [Let AI read the paperwork, and decide where a person checks](https://www.aidaconsulting.ca/blog/let-ai-read-the-paperwork/index.md): AI can now read invoices, forms and long documents. The value comes from deciding which details a person still checks.
-- [Small businesses are using AI, but only at the edges](https://www.aidaconsulting.ca/blog/using-ai-only-at-the-edges/index.md): A new CFIB survey finds 21% of small businesses use AI, but only 1% use it across most of their operations.
 
 All posts: https://www.aidaconsulting.ca/blog/index.md
 
