@@ -1,0 +1,12 @@
+{
+  "type": "diagram",
+  "title": "How an AI answer gets checked before anyone relies on it",
+  "alt": "Four steps in order: the AI drafts an answer and shows its source, risky or doubtful answers are set aside, a person approves or corrects those, and every mistake found is added to the answer key.",
+  "caption": "The person sees only the answers where a mistake would hurt, and each correction makes the next round of testing better.",
+  "steps": [
+    {"label": "AI drafts an answer", "note": "It shows the document it used"},
+    {"label": "Risky answers are held", "note": "Money, customers, commitments, or no clear source"},
+    {"label": "A person decides", "note": "Checks the source, then approves or corrects", "person": true},
+    {"label": "Mistakes join the answer key", "note": "The same question is tested every time after", "person": true}
+  ]
+}

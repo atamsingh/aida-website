@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to tell if an AI answer is right | AIDA Consulting</title>
+  <meta name="description" content="How to tell if an AI answer is right: build a small answer key, match human review to the risk, and keep testing after launch. No technical skills needed.">
+  <link rel="canonical" href="https://www.aidaconsulting.ca/blog/how-to-check-ai-answers/">
+  <link rel="alternate" type="text/markdown" href="https://www.aidaconsulting.ca/blog/how-to-check-ai-answers/index.md" title="Plain-text version of this page, for AI agents">
+  <meta name="theme-color" content="#2a3060">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.aidaconsulting.ca/blog/how-to-check-ai-answers/">
+  <meta property="og:title" content="How to tell if an AI answer is right | AIDA Consulting">
+  <meta property="og:description" content="How to tell if an AI answer is right: build a small answer key, match human review to the risk, and keep testing after launch. No technical skills needed.">
+  <meta property="og:image" content="https://www.aidaconsulting.ca/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=261e4b75">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WK8PRBZP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to tell if an AI answer is right", "datePublished": "2026-12-29",
+    "author": { "@type": "Person", "name": "Atam Singh", "url": "https://www.linkedin.com/in/atamsingh" },
+    "publisher": { "@type": "Organization", "name": "AIDA Consulting Solutions" },
+    "mainEntityOfPage": "https://www.aidaconsulting.ca/blog/how-to-check-ai-answers/" }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "AIDA Consulting Solutions",
+    "url": "https://www.aidaconsulting.ca/",
+    "description": "AI and data consulting: AI strategy, AI agents and assistants, data engineering and data quality.",
+    "founder": { "@type": "Person", "name": "Atam Singh", "sameAs": "https://www.linkedin.com/in/atamsingh" },
+    "areaServed": "CA",
+    "address": { "@type": "PostalAddress", "addressLocality": "Ottawa", "addressRegion": "ON", "addressCountry": "CA" },
+    "knowsAbout": ["Artificial intelligence consulting", "Generative AI", "AI agents", "Retrieval-augmented generation", "Data engineering", "Data quality", "Data governance"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="AIDA Consulting Solutions, home">
+        <svg class="brand-mark" viewBox="-2 -3 100 89" aria-hidden="true"><defs><clipPath id="lm"><path d="M50 0 100 83H0z"/></clipPath></defs><path d="M50 0 100 83H0z" fill="var(--logo-navy)"/><path d="M26.9 38.3 53.2 83H0z" fill="var(--logo-light)"/><path d="M14.8 58.5 29.8 83H0z" fill="var(--logo-blue)"/><g stroke="var(--logo-navy)" fill="var(--logo-navy)"><path d="M40 40H56L80 24M50 46H66L86 33M62 51H72L87 41M46 62H64L80 51H92M59 69H70L84 59" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="40" r="2.7"/><circle cx="80" cy="24" r="2.7"/><circle cx="50" cy="46" r="2.7"/><circle cx="86" cy="33" r="2.7"/><circle cx="62" cy="51" r="2.7"/><circle cx="87" cy="41" r="2.7"/><circle cx="46" cy="62" r="2.7"/><circle cx="92" cy="51" r="2.7"/><circle cx="59" cy="69" r="2.7"/><circle cx="84" cy="59" r="2.7"/></g><g stroke="var(--bg)" fill="var(--bg)" clip-path="url(#lm)"><path d="M40 40H56L80 24M50 46H66L86 33M62 51H72L87 41M46 62H64L80 51H92M59 69H70L84 59" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="40" r="2.7"/><circle cx="80" cy="24" r="2.7"/><circle cx="50" cy="46" r="2.7"/><circle cx="86" cy="33" r="2.7"/><circle cx="62" cy="51" r="2.7"/><circle cx="87" cy="41" r="2.7"/><circle cx="46" cy="62" r="2.7"/><circle cx="92" cy="51" r="2.7"/><circle cx="59" cy="69" r="2.7"/><circle cx="84" cy="59" r="2.7"/></g></svg>
+        <span>AIDA <span class="brand-sub">Consulting Solutions</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="../../small-business/">Small business</a>
+        <a href="../../ai-consulting/">AI consulting</a>
+        <a href="../../ai-agents/">AI agents</a>
+        <a href="../../data-engineering/">Data engineering</a>
+        <a href="../../blog/" aria-current="page">Blog</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile">
+        <a href="../../small-business/">Small business</a>
+        <a href="../../ai-consulting/">AI consulting</a>
+        <a href="../../ai-agents/">AI agents</a>
+        <a href="../../data-engineering/">Data engineering</a>
+        <a href="../../blog/" aria-current="page">Blog</a>
+          <a href="../../#about">About</a>
+        </nav>
+      </details>
+      <a class="btn btn-small" href="#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post">
+      <header class="post-header">
+        <div class="wrap post-wrap">
+          <p class="eyebrow"><a href="../">Blog</a></p>
+          <h1>How to tell if an AI answer is right</h1>
+          <p class="post-meta">By <a href="../../#about">Atam Singh</a> · December 29, 2026 · 5 min read</p>
+        </div>
+      </header>
+      <div class="wrap post-wrap post-body">
+<p class="lead">A wrong AI answer looks exactly like a right one: same tone, same confidence, same tidy formatting. You find the difference by testing the tool on questions you already know the answers to, then having a person review the answers that matter.</p>
+
+<h2>Why you cannot tell by reading</h2>
+<p>When a new employee is unsure, you can usually hear it. They hesitate. AI tools give you far fewer of those signals. They produce the wording most likely to fit your question, and fluent wording comes easily whether or not the facts underneath are correct.</p>
+<p>Asking the tool “are you sure?” does not settle it either. It may defend a wrong answer or abandon a right one. Confidence, in either direction, is not evidence.</p>
+<p>What works is what you would do with any new process: decide what a good result looks like, check it against known cases, and keep an eye on it afterwards. That takes no technical background, only someone who knows your business well enough to say what the right answer is.</p>
+
+<h2>Decide what “right” means first</h2>
+<p>Suppose you have an assistant that answers staff questions from the employee handbook. Someone asks how much notice they need to give for vacation. A useful answer has to pass several tests at once:</p>
+<ul>
+<li><strong>Correct:</strong> it matches what the handbook says.</li>
+<li><strong>Current:</strong> it comes from this year’s handbook, not an old copy still sitting in the shared drive.</li>
+<li><strong>Complete:</strong> it mentions the exception for busy season, if there is one.</li>
+<li><strong>Traceable:</strong> it shows which document and section it used, so a person can look.</li>
+<li><strong>Honest about gaps:</strong> if the handbook does not cover the question, it says so and does not guess.</li>
+</ul>
+<p>The last two are easy to forget and worth insisting on. An answer that points to its source is quick to check. Open the source when it matters, though, because a tool can cite a real document and still misread it.</p>
+
+<h2>Build a small answer key</h2>
+<p>The most useful testing tool is a list of real questions with the correct answers written beside them. A spreadsheet with three columns is enough: the question, the right answer, and where that answer comes from.</p>
+<p>Take the questions from real life: the shared inbox, the front desk, the things new hires ask in their first month. Thirty is a reasonable start. Then add some that are deliberately awkward:</p>
+<ul>
+<li>A question with a typo, or phrased the way a customer would phrase it.</li>
+<li>A question where two of your documents disagree.</li>
+<li>A question your documents do not answer at all. The right response is “I don’t know”.</li>
+<li>A question the tool should decline, such as one about a colleague’s pay.</li>
+</ul>
+<p>Run the whole list and have someone who knows the subject mark each answer right, partly right or wrong. Look at the wrong ones individually, because the total hides what matters. Several clumsy sentences may be tolerable. One wrong refund amount may not be.</p>
+<p>The mistakes also tell you where to look. If the answer came from an outdated file, the fix is in your documents, not in the AI. I cover that side in <a href="../what-ai-ready-data-means/">what AI-ready data means</a>.</p>
+
+<h2>Match the review to the risk</h2>
+<p>Once the tool is in use, nobody has time to check everything, and nobody needs to. Sort the work by what a mistake would cost.</p>
+<p>For internal drafts and summaries, the person using the answer is the reviewer, and a quick read is enough. For anything that goes to a customer, moves money or commits the business, a person approves it before it leaves. For decisions about someone’s health, job or legal position, a qualified person makes the decision, and the AI at most helps them prepare.</p>
+
+<figure class="viz viz-diagram">
+      <p class="viz-title">How an AI answer gets checked before anyone relies on it</p>
+      <ol class="viz-steps" aria-label="Four steps in order: the AI drafts an answer and shows its source, risky or doubtful answers are set aside, a person approves or corrects those, and every mistake found is added to the answer key." style="--n:4">
+        <li class="viz-step"><span class="viz-num">1</span><strong>AI drafts an answer</strong><span class="viz-note">It shows the document it used</span></li>
+        <li class="viz-step"><span class="viz-num">2</span><strong>Risky answers are held</strong><span class="viz-note">Money, customers, commitments, or no clear source</span></li>
+        <li class="viz-step viz-person"><span class="viz-badge">A person</span><span class="viz-num">3</span><strong>A person decides</strong><span class="viz-note">Checks the source, then approves or corrects</span></li>
+        <li class="viz-step viz-person"><span class="viz-badge">A person</span><span class="viz-num">4</span><strong>Mistakes join the answer key</strong><span class="viz-note">The same question is tested every time after</span></li>
+      </ol>
+      <figcaption>The person sees only the answers where a mistake would hurt, and each correction makes the next round of testing better.</figcaption>
+    </figure>
+
+<p>Review only works if the reviewer is really reviewing. If someone has to approve a long queue of answers that are nearly always fine, they will start clicking through. Keep the queue short and show the source beside each answer.</p>
+
+<h2>When a second AI can help</h2>
+<p>When the volume grows, a second AI model can grade the first one’s answers. People in the field call this an “LLM judge”. It gets the question, the source material and the answer, and it checks specific things: is every claim supported by the source, is anything missing, did the answer stay on topic?</p>
+<p>I led the build of AI software that interprets lab results for practitioners, and it combined this kind of automated grading with human review. The automated judge can look at every answer and flag the doubtful ones. The person handles what was flagged and carries the responsibility.</p>
+<p>A judge can be wrong too, so it needs its own check: compare its grades with a person’s on the same set of answers before you lean on it. At low volume, skip it. A person and a spreadsheet will do.</p>
+
+<h2>Keep checking after launch</h2>
+<p>A tool that passed in the spring can slip by the fall without anyone touching it. Your price list changes, a policy is replaced, or the supplier updates the AI model behind the product. Run your answer key again whenever one of those things happens, and on a regular schedule in between.</p>
+<p>Between runs, look at a small random sample of real answers, not only the ones people complained about. Many wrong answers never produce a complaint, because the person who received them had no reason to doubt them. When you find a mistake, add that question to the answer key so it is tested every time from then on.</p>
+<p>Sometimes the testing tells you not to go ahead. If checking an answer takes as long as writing it, or if no error at all is acceptable, a fixed rule, a calculator or a well-organized page may serve you better than AI. Better to learn that before launch than after.</p>
+
+<h2>What to do this week</h2>
+<ol>
+<li>Pick one AI tool your team already uses and write down the three kinds of questions it gets most often.</li>
+<li>Collect ten real questions, write the correct answers beside them, and note where each answer comes from.</li>
+<li>Add two questions the tool should not be able to answer, and see whether it admits it.</li>
+<li>Run all twelve, mark the results, and trace each wrong answer back to its cause.</li>
+<li>Write one sentence stating which answers a person must approve before they leave the building, and name that person.</li>
+</ol>
+<p>If you are planning something larger, build the answer key before you build the tool. It gives you a fair way to judge any product or supplier, including the <a href="../../ai-agents/">AI assistants and agents</a> I build.</p>
+      </div>
+      <div class="wrap post-wrap">
+        <aside class="post-author">
+          <div class="avatar" aria-hidden="true">AS</div>
+          <p><strong>Atam Singh</strong> is the founder of AIDA Consulting Solutions. He has spent more than 10 years building data and AI systems, at Stripe, Shopify and Fullscript and in the federal public sector.</p>
+        </aside>
+      </div>
+    </article>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <p class="eyebrow">Keep reading</p>
+        <div class="post-cards">
+          <a class="post-card" href="../../blog/what-drives-ai-project-cost/" data-tag="Cost and payoff" data-text="what drives the cost of an ai project the ai model is rarely the expensive part. four things move the price of an ai project, and how to shrink each before you ask. cost and payoff">
+            <span class="post-card-meta">Cost and payoff · Dec 21, 2026</span>
+            <strong>What drives the cost of an AI project</strong>
+            <span class="post-card-summary">The AI model is rarely the expensive part. Four things move the price of an AI project, and how to shrink each before you ask.</span>
+            <span class="post-card-more">Read the post</span>
+          </a>
+          <a class="post-card" href="../../blog/buy-or-build-ai-tools/" data-tag="Getting started" data-text="buy an ai tool or build your own? a decision guide for owners most businesses should buy their first ai tool. when building pays off, the questions that decide it, and the costs people forget. getting started">
+            <span class="post-card-meta">Getting started · Dec 15, 2026</span>
+            <strong>Buy an AI tool or build your own? A decision guide for owners</strong>
+            <span class="post-card-summary">Most businesses should buy their first AI tool. When building pays off, the questions that decide it, and the costs people forget.</span>
+            <span class="post-card-more">Read the post</span>
+          </a>
+          <a class="post-card" href="../../blog/what-ai-ready-data-means/" data-tag="Data foundations" data-text="what ai-ready data means for a 30-person company you do not need all your data ready for ai, only the data behind one task. four steps, in order, and how to keep it ready. data foundations">
+            <span class="post-card-meta">Data foundations · Dec 10, 2026</span>
+            <strong>What AI-ready data means for a 30-person company</strong>
+            <span class="post-card-summary">You do not need all your data ready for AI, only the data behind one task. Four steps, in order, and how to keep it ready.</span>
+            <span class="post-card-more">Read the post</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">Get in touch</p>
+          <h2>Want to talk through how this applies to you?</h2>
+          <p>Tell us what you do and where the time goes. We will tell you honestly whether we can help.</p>
+          <ol class="next">
+            <li><span>1</span>You tell us about your challenge</li>
+            <li><span>2</span>We talk it through together</li>
+            <li><span>3</span>You get a proposed plan and scope</li>
+          </ol>
+          <p class="contact-book"><a class="btn btn-accent js-booking" data-conv="" href="https://calendly.com/atamsingh-aidaconsulting/30min" target="_blank" rel="noopener">Book a 30-minute call</a><span>or send a message with the form</span></p>
+          <p class="contact-alt">Prefer LinkedIn? <a href="https://www.linkedin.com/in/atamsingh" target="_blank" rel="noopener">Message Atam directly</a>.</p>
+        </div>
+
+        <div class="form-card">
+          <form class="contact-form" action="https://api.web3forms.com/submit" method="post" data-page="Blog: How to tell if an AI answer is right" data-backup="https://docs.google.com/forms/d/e/1FAIpQLSd4dWFzGbmAxxguMpqVNaVb6ff8SF5sv4adQ7LhOCOJPltsIQ/formResponse" data-conv=""
+                data-name="entry.2005620554" data-email="entry.1045781291" data-phone="entry.1166974658" data-comments="entry.839337160">
+            <input type="hidden" name="access_key" value="3863af07-c2ec-4dc7-83ae-d8c8f4347ba2">
+            <input type="hidden" name="from_name" value="AIDA Consulting website">
+            <input type="hidden" name="subject" value="New enquiry from the website">
+            <div class="field-row">
+              <label>Name
+                <input type="text" name="name" autocomplete="name" required>
+              </label>
+              <label>Work email
+                <input type="email" name="email" autocomplete="email" required>
+              </label>
+            </div>
+            <div class="field-row">
+              <label><span>Organization <span class="optional">optional</span></span>
+                <input type="text" name="company" autocomplete="organization">
+              </label>
+              <label><span>Phone <span class="optional">optional</span></span>
+                <input type="tel" name="phone" autocomplete="tel">
+              </label>
+            </div>
+            <label>What do you need help with?
+              <select name="topic" required>
+                <option value="" selected disabled>Choose one</option>
+                <option>AI strategy: where to start</option>
+                <option>AI agents and assistants</option>
+                <option>Data engineering and pipelines</option>
+                <option>Data quality and governance</option>
+                <option>Public-sector project</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <label>Tell us a little about it
+              <textarea name="message" rows="5" required placeholder="What are you trying to achieve, and what is getting in the way?"></textarea>
+            </label>
+            <label class="hp" aria-hidden="true">Leave this field empty
+              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+            </label>
+            <button class="btn btn-accent" type="submit">Send message</button>
+            <p class="form-note">We only use your details to reply to you. <a href="../../privacy/">Privacy</a></p>
+            <p class="form-error" role="alert" hidden>Something went wrong sending your message. Please try again, or <a href="https://www.linkedin.com/in/atamsingh" target="_blank" rel="noopener">message us on LinkedIn</a>.</p>
+          </form>
+          <div class="form-done" role="status" tabindex="-1" hidden>
+            <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="20"/><path d="M15 24l6 6 12-13"/></svg>
+            <h3>Thanks, your message is on its way.</h3>
+            <p>We will read it and reply by email.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> AIDA Consulting Solutions · Ottawa, Canada</p>
+      <nav aria-label="Footer">
+        <a href="../../small-business/">Small business</a>
+        <a href="../../ai-consulting/">AI consulting</a>
+        <a href="../../ai-agents/">AI agents</a>
+        <a href="../../data-engineering/">Data engineering</a>
+        <a href="../../ai-ready-data/">AI-ready data</a>
+        <a href="../../blog/" aria-current="page">Blog</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../#about">About</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="reader" role="group" aria-label="Who this page is shown for">
+    <a class="reader-opt is-on" href="#main" data-view="human" aria-current="true">Human</a>
+    <a class="reader-opt" href="index.md" data-view="machine" type="text/markdown" title="See the plain-text version of this page that AI agents read">Machine</a>
+  </div>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="../../assets/contact.js?v=a2705502" defer></script>
+  <script src="../../assets/reader.js?v=2847cdee" defer></script>
+</body>
+</html>

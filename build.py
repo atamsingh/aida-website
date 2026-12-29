@@ -335,6 +335,10 @@ AUTHOR = "Atam Singh"
 # Every post's "tag" must be one of these; they are the filter buttons on /blog/.
 CATEGORIES = ["Getting started", "AI agents and assistants", "Data foundations", "Cost and payoff", "Privacy and risk", "News"]
 POSTS = [
+    {"slug": "how-to-check-ai-answers", "tag": "AI agents and assistants", "featured": True, "date": "2026-12-29",
+     "title": "How to tell if an AI answer is right",
+     "summary": "Wrong AI answers look just like right ones. A short answer key and a well-placed human check will catch the ones that matter.",
+     "description": "How to tell if an AI answer is right: build a small answer key, match human review to the risk, and keep testing after launch. No technical skills needed."},
     {"slug": "what-drives-ai-project-cost", "tag": "Cost and payoff", "featured": True, "date": "2026-12-21",
      "title": "What drives the cost of an AI project",
      "summary": "The AI model is rarely the expensive part. Four things move the price of an AI project, and how to shrink each before you ask.",
@@ -347,7 +351,7 @@ POSTS = [
      "title": "What AI-ready data means for a 30-person company",
      "summary": "You do not need all your data ready for AI, only the data behind one task. Four steps, in order, and how to keep it ready.",
      "description": "What AI-ready data means for a smaller business: the four signs data is ready, the steps in order, the usual problems, and how to keep it ready."},
-    {"slug": "let-ai-read-the-paperwork", "tag": "AI agents and assistants", "featured": True, "date": "2026-12-07",
+    {"slug": "let-ai-read-the-paperwork", "tag": "AI agents and assistants", "featured": False, "date": "2026-12-07",
      "title": "Let AI read the paperwork, and decide where a person checks",
      "summary": "AI can now read invoices, forms and long documents. The value comes from deciding which details a person still checks.",
      "description": "How AI can read invoices, forms and long documents for you, where a person still needs to check, and simple rules that catch most errors."},
