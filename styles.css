@@ -510,3 +510,24 @@ body.is-machine .site-header, body.is-machine .site-footer { display: none; }
   .viz-step:not(:last-child)::after { content: "↓"; right: calc(50% - 6px); top: auto; bottom: -21px; transform: none; }
   .viz-row { grid-template-columns: 1fr; gap: 6px; }
 }
+
+/* Footer: second row of links to the industry pages */
+.site-footer .footer-sectors { flex-basis: 100%; flex-wrap: wrap; gap: 8px 22px; padding-top: 14px; border-top: 1px solid var(--deep-line); }
+.footer-sectors span { color: var(--deep-ink); font-weight: 600; }
+
+/* Sector page hero image: sits in the hero's right column and fades into the page */
+.sector-hero { margin: 0; }
+.sector-hero img { display: block; width: 100%; height: auto;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); }
+/* Sector hero: text and image side by side, a short checklist strip underneath.
+   Same column widths as the other landing pages; the image may run a little past
+   the column edge because its edges fade out. */
+.hero-landing .hero-grid:has(.sector-hero) { align-items: start; }
+.hero-grid > .sector-hero { align-self: center; margin: 0 -56px 0 -24px; }
+.points-strip { margin-top: 40px; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 12px 24px; padding: 18px 24px; font-size: 15px; }
+.points-strip li { white-space: nowrap; }
+@media (max-width: 1100px) { .points-strip { grid-template-columns: repeat(2, 1fr); justify-content: stretch; } }
+@media (max-width: 880px) { .sector-hero { display: none; } .points-strip { margin-top: 32px; } }
+@media (max-width: 560px) { .points-strip { grid-template-columns: 1fr; } .points-strip li { white-space: normal; } }
+.site-footer .footer-sectors a[aria-current="page"] { color: var(--deep-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }

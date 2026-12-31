@@ -15,6 +15,7 @@ Static site for https://www.aidaconsulting.ca/ — plain HTML and CSS, generated
 | `/blog/` | Blog index and six posts |
 | `/privacy/` | Privacy page (linked from the footer and the contact form) |
 | `/public-sector/` | Landing page for government teams (not in the menu; reach it by URL or ads) |
+| `/accounting-firms/`, `/law-firms/`, `/property-management/`, `/immigration-consultants/`, `/clinics/` | Industry pages (`SECTORS` in `build.py`), linked from the footer, not the menu |
 
 ## Editing
 
@@ -29,6 +30,20 @@ All page content lives in `build.py`. Edit it, then regenerate the HTML:
 - `CNAME` — custom domain for GitHub Pages
 
 Do not edit the generated `index.html` files by hand; they are overwritten by `build.py`.
+
+## Search: structured data and sitemap dates
+
+`build.py` writes JSON-LD into each page: the full organization (`ProfessionalService`, with
+legal name, logo, founder and the areas served) on the home page only, a `BlogPosting` with
+author and dates on every post, and `FAQPage` on pages that show a questions section (built
+from the same text). Set `COMPANY_LINKEDIN` if the company gets its own LinkedIn page.
+
+`lastmod.json` records a hash of each page's main content and the date it last changed. The
+sitemap's `<lastmod>` and each post's `dateModified` come from it, so the date moves only when
+a page's own words change. Commit it with the pages. `tools/check_site.py` checks all of this.
+
+Industry pages name no employer and invent no clients or results: each example is labelled
+as an illustration, and the results shown are Atam's own, described as done elsewhere.
 
 ## Blog
 

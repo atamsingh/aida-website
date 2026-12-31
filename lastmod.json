@@ -1,0 +1,106 @@
+{
+ "": {
+  "hash": "23e046c0e8f91411",
+  "date": "2026-12-30"
+ },
+ "accounting-firms/": {
+  "hash": "2f65e53c9aeb9cd1",
+  "date": "2026-12-12"
+ },
+ "ai-agents/": {
+  "hash": "cbb39bead486aaed",
+  "date": "2026-12-12"
+ },
+ "ai-consulting/": {
+  "hash": "7840d0eb39b39ba9",
+  "date": "2026-12-12"
+ },
+ "ai-ready-data/": {
+  "hash": "94bc0784126c0b4b",
+  "date": "2026-12-12"
+ },
+ "blog/": {
+  "hash": "7bc798efb470f379",
+  "date": "2026-12-30"
+ },
+ "blog/buy-or-build-ai-tools/": {
+  "hash": "a5c688f03926e312",
+  "date": "2026-12-15"
+ },
+ "blog/chatbot-that-knows-your-business/": {
+  "hash": "879fe509358d36e3",
+  "date": "2026-11-25"
+ },
+ "blog/how-to-check-ai-answers/": {
+  "hash": "e899eba931c122f8",
+  "date": "2026-12-29"
+ },
+ "blog/is-your-business-ready-for-ai/": {
+  "hash": "211bb41576b72177",
+  "date": "2026-11-25"
+ },
+ "blog/is-your-data-safe-with-ai/": {
+  "hash": "e75d4f444bb31a84",
+  "date": "2026-11-25"
+ },
+ "blog/let-ai-read-the-paperwork/": {
+  "hash": "a81f9b25ebc6a03c",
+  "date": "2026-12-07"
+ },
+ "blog/three-versions-of-every-customer/": {
+  "hash": "7388194a4b8e4bf1",
+  "date": "2026-11-25"
+ },
+ "blog/using-ai-only-at-the-edges/": {
+  "hash": "6fad74070f1254b9",
+  "date": "2026-12-03"
+ },
+ "blog/weekly-report-that-builds-itself/": {
+  "hash": "5715bf555762585b",
+  "date": "2026-11-25"
+ },
+ "blog/what-ai-ready-data-means/": {
+  "hash": "23067b294e3e4942",
+  "date": "2026-12-10"
+ },
+ "blog/what-drives-ai-project-cost/": {
+  "hash": "af3fb4525e506100",
+  "date": "2026-12-21"
+ },
+ "blog/why-ai-projects-fail/": {
+  "hash": "1388747fea6395ea",
+  "date": "2026-11-25"
+ },
+ "clinics/": {
+  "hash": "3b63a8ebfc10d43a",
+  "date": "2026-12-12"
+ },
+ "data-engineering/": {
+  "hash": "98ecf0e8c8a99592",
+  "date": "2026-12-12"
+ },
+ "immigration-consultants/": {
+  "hash": "c122f45a5f9b41cb",
+  "date": "2026-12-12"
+ },
+ "law-firms/": {
+  "hash": "f0743b115905a91c",
+  "date": "2026-12-12"
+ },
+ "privacy/": {
+  "hash": "a2cf27032a4c8712",
+  "date": "2026-11-25"
+ },
+ "property-management/": {
+  "hash": "19bfdad5fc0823b9",
+  "date": "2026-12-12"
+ },
+ "public-sector/": {
+  "hash": "bf5a63bcd3a1961b",
+  "date": "2026-12-12"
+ },
+ "small-business/": {
+  "hash": "fcbc7fb8ab3fde9f",
+  "date": "2026-12-12"
+ }
+}

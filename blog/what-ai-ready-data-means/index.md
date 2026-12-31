@@ -81,7 +81,7 @@ If no task you would hand to AI depends on your own records, there is nothing to
 - Send a message through the contact form: https://www.aidaconsulting.ca/#contact
 - LinkedIn: https://www.linkedin.com/in/atamsingh
 
-AIDA Consulting Solutions is an AI and data consultancy based in Ottawa, Ontario, Canada.
+AIDA Consulting Solutions is an AI and data consultancy based in Ottawa, Ontario, working with businesses in Ottawa, Toronto, Montreal and across Canada.
 
 ---
 

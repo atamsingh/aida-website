@@ -100,6 +100,47 @@ for f in sorted(glob.glob("posts/*.html")):
     if not os.path.exists(f"blog/{slug}/index.html"):
         problems.append(f"{slug}: page not built (run python3 build.py)")
 
+# Structured data (JSON-LD): every block must parse; every post needs a BlogPosting
+# with author and dates; FAQPage only where the page shows the same questions.
+import json  # noqa: E402
+for f in sorted(glob.glob("**/index.html", recursive=True)):
+    s = open(f, encoding="utf-8").read()
+    found = []
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, flags=re.S):
+        try:
+            data = json.loads(block)
+        except ValueError as err:
+            problems.append(f"{f}: JSON-LD does not parse: {err}")
+            continue
+        found += data.get("@graph", [data])
+    types = {d.get("@type") for d in found}
+    if f.startswith("blog/") and f != "blog/index.html":
+        post = next((d for d in found if d.get("@type") == "BlogPosting"), None)
+        if not post:
+            problems.append(f"{f}: no BlogPosting structured data")
+        elif not (post.get("author", {}).get("name") and post.get("datePublished") and post.get("dateModified")):
+            problems.append(f"{f}: BlogPosting needs author, datePublished and dateModified")
+    if f == "index.html" and "ProfessionalService" not in types:
+        problems.append("index.html: no Organization (ProfessionalService) structured data")
+    for d in found:
+        if d.get("@type") == "FAQPage":
+            for q in d.get("mainEntity", []):
+                if q["name"].replace("’", "'") not in re.sub(r"<[^>]+>", "", s).replace("&amp;", "&").replace("’", "'"):
+                    problems.append(f"{f}: FAQPage question not shown on the page: {q['name']}")
+
+sitemap = open("sitemap.xml", encoding="utf-8").read()
+if sitemap.count("<url>") != sitemap.count("<lastmod>"):
+    problems.append("sitemap.xml: every <url> needs a <lastmod> (run python3 build.py)")
+
+# Industry pages name no employer at all (their text, not the shared header and footer).
+industries = re.search(r'<nav class="footer-sectors".*?</nav>', open("index.html", encoding="utf-8").read(), flags=re.S)
+for href in re.findall(r'href="([^"#]+/)"', industries.group(0) if industries else ""):
+    f = f"{href}index.html"
+    if os.path.exists(f):
+        main = re.search(r"<main\b.*?</main>", open(f, encoding="utf-8").read(), flags=re.S).group(0)
+        if re.search(EMPLOYERS, main):
+            problems.append(f"{f}: an industry page names an employer")
+
 used = {v for f in glob.glob("posts/*.html") for v in visuals.ids_in(open(f, encoding="utf-8").read())}
 for j in sorted(visuals.VISUALS.glob("*.json")):
     if j.stem not in used:
