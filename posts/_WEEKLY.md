@@ -7,9 +7,17 @@ check fails, hold the post instead of publishing it.
 
 All paths are relative to the project root (the folder that contains `build.py`).
 
-## 1. Should a post be written today?
-Run `python3 tools/weekly_gate.py`.
-- If it prints `SKIP: …`, stop now. Reply with that one line and do nothing else.
+## 1. Sync with GitHub, then: should a post be written today?
+First run `python3 tools/sync_main.py`. It brings in changes made elsewhere, so the push
+in section 10 is not rejected.
+- If it prints `STOP: …`, stop now. Report that line and send it as a notification if you
+  can. Do not write a post, and do not merge, reset or fix anything yourself.
+- If it prints `OK: …`, continue. If it also prints `WAITING: …`, earlier work never
+  reached GitHub: include that line in your reply, whatever happens next.
+
+Then run `python3 tools/weekly_gate.py`.
+- If it prints `SKIP: …`, stop now. Reply with that line (and any `WAITING` line) and do
+  nothing else.
 - If it prints `POST`, continue.
 
 ## 2. Read first
